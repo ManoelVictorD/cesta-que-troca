@@ -43,7 +43,7 @@ test("canary A49 plantada em README+THREAT-MODEL", () => {
   for (const arquivo of ["README.md", "THREAT-MODEL.md"]) {
     const texto = ler(arquivo);
     assert.match(texto, /canary/i, arquivo);
-    const plantada = /https:\/\/[a-z0-9]+\.canarytokens\.com\//.test(texto);
+    const plantada = /(^|[\s(])https:\/\/(?:[a-z0-9-]+\.)?canarytokens\.(com|org)\//m.test(texto);
     const ressalva = /NÃO plantada|não está plantada/i.test(texto);
     assert.ok(plantada || ressalva, `${arquivo}: nem URL https do canário nem ressalva`);
   }
