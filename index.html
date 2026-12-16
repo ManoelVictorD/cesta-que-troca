@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cesta que Troca — o IPCA de novembro item a item e o que trocar na compra do mês</title>
+  <meta name="description" content="Painel BI da cesta de compras com o IPCA de novembro/2026 (IBGE, 11/12/2026): alimentação +1,70%, domicílio +2,01%, tomate +43,36% no mês e +172,04% em 12 meses, carnes +3,54%, cebola +18,40%. Mapa de calor por item, simulador de troca com a conta aberta e lista de compras exportável. Preços editáveis; estimativa rotulada, oficial com fonte e data.">
+  <!-- CSP via meta (Pages sem header). Sem frame-ancestors: só vale por
+       header e geraria mensagem no console (A39); frame-buster no app. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='38' r='20' fill='%23D6452B'/%3E%3Cpath d='M32 20c2-7 8-11 15-11-1 7-6 12-13 13z' fill='%232E7D4F'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="hero">
+    <div class="hero-interno">
+      <p class="edicao">Banca de preços · IPCA de novembro de 2026 · IBGE, divulgado em 11/12/2026 · fonte e data em cada número oficial</p>
+      <h1>Cesta <span class="titulo-que">que</span> Troca</h1>
+      <p class="subtitulo">A alimentação subiu <strong>+1,70%</strong> em novembro e a comida feita em casa, <strong>+2,01%</strong> — com o <strong>tomate a +43,36% no mês (+172,04% em 12 meses)</strong>, a cebola a +18,40% e as carnes a +3,54% (IBGE, 11/12/2026). O índice é notícia; aqui ele vira decisão: <strong>item a item, o que trocar mantendo a refeição</strong> — e quanto isso economiza, com a conta aberta.</p>
+      <p class="aviso-exemplo" id="aviso-origem" role="note"></p>
+      <nav class="sumario" aria-label="Sumário">
+        <a href="#oficial">O dado oficial</a><a href="#cesta">Sua cesta</a><a href="#calor">Mapa de calor</a><a href="#troca">Simulador de troca</a><a href="#lista">Lista de compras</a><a href="#checklist">Checklist</a><a href="#metodo">Método e fontes</a>
+      </nav>
+    </div>
+  </header>
+  <main id="conteudo">
+    <section id="oficial" class="secao">
+      <h2>1 · O dado oficial, sem maquiagem</h2>
+      <p class="lede">Só estes números são oficiais — IBGE, IPCA de novembro de 2026, divulgado em 11/12/2026. Todo o resto do painel (preços de prateleira, quantidades, demais variações) é <strong>estimativa editável</strong> e vem rotulado como tal.</p>
+      <div class="kpis" id="contexto-kpis"></div>
+      <p class="fonte" id="contexto-fonte"></p>
+    </section>
+
+    <section id="cesta" class="secao">
+      <h2>2 · Sua cesta do mês</h2>
+      <p class="lede">Ajuste pessoas, preços e quantidades — ou importe o CSV com os preços que você pagou. Marque <strong>trocar</strong> nos itens em alta e veja a economia na hora. Tudo recalcula só no seu navegador; nada sai da página.</p>
+      <div class="painel-controles">
+        <div class="controle controle-destaque">
+          <label for="pessoas">Pessoas na casa</label>
+          <input id="pessoas" type="number" min="1" max="20" step="1" value="4" inputmode="numeric">
+          <input id="pessoas-range" type="range" min="1" max="10" step="1" value="4" aria-label="Pessoas na casa (controle deslizante)">
+        </div>
+        <div class="controle">
+          <label for="regional">Fator de preço da sua cidade (%)</label>
+          <input id="regional" type="number" min="50" max="200" step="1" value="100" inputmode="decimal">
+          <p class="nota">100 = preços de referência. Cidade mais cara? 110–120. Mais barata? 85–95.</p>
+        </div>
+        <div class="controle">
+          <label for="orcamento">Orçamento da compra do mês (R$)</label>
+          <input id="orcamento" type="number" min="0" step="50" value="2800" inputmode="decimal">
+          <p class="nota">A régua do veredito: a cesta escolhida cabe ou não cabe.</p>
+        </div>
+        <div class="controle">
+          <label for="filtro-grupo">Filtrar por grupo</label>
+          <select id="filtro-grupo"><option value="">Todos os grupos</option></select>
+          <p class="nota">O filtro só muda a vista; os totais seguem da cesta inteira.</p>
+        </div>
+      </div>
+      <p id="problemas" class="problemas" aria-live="polite"></p>
+      <div class="kpis">
+        <article class="kpi kpi-total"><p class="kpi-valor" id="kpi-total">—</p><p class="kpi-rotulo">cesta do mês, sem trocas</p><p class="fonte" id="kpi-total-detalhe"></p></article>
+        <article class="kpi kpi-escolhido"><p class="kpi-valor" id="kpi-escolhido">—</p><p class="kpi-rotulo">cesta com as suas trocas</p><p class="fonte" id="kpi-escolhido-detalhe"></p></article>
+        <article class="kpi kpi-economia"><p class="kpi-valor" id="kpi-economia">—</p><p class="kpi-rotulo">economia estimada por mês</p><p class="fonte" id="kpi-economia-detalhe"></p></article>
+        <article class="kpi"><p class="kpi-valor" id="kpi-inflacao">—</p><p class="kpi-rotulo">alta média da sua cesta no mês</p><p class="fonte" id="kpi-inflacao-detalhe"></p></article>
+      </div>
+      <p class="veredito" id="veredito" aria-live="polite"></p>
+      <div class="filtros">
+        <button type="button" id="trocar-altas" class="botao">Trocar tudo que subiu ≥ 3% no mês</button>
+        <button type="button" id="limpar-trocas" class="botao botao-claro">Desmarcar trocas</button>
+        <div class="campo"><label for="importar-csv">Importar seus preços (CSV item;preco;qtd)</label><input id="importar-csv" type="file" accept=".csv,text/csv"></div>
+        <button type="button" id="restaurar" class="botao botao-claro">Voltar às estimativas de partida</button>
+      </div>
+      <p id="importacao-status" class="detalhe" aria-live="polite"></p>
+      <div class="tabela-wrap"><table id="tabela-cesta">
+        <thead><tr><th>Item</th><th>Grupo</th><th>Preço (R$/un.)</th><th>Qtd/mês</th><th>Custo/mês</th><th>Var. mês</th><th>Var. 12 meses</th><th>Origem</th><th>Substituto</th><th>Economia se trocar</th><th>Trocar?</th></tr></thead>
+        <tbody></tbody></table></div>
+      <p class="nota">Preço e quantidade são editáveis direto na tabela (quantidade = por pessoa/mês; o custo já multiplica pelas pessoas). “Oficial” = variação divulgada pelo IBGE em 11/12/2026; “estimativa” = valor de partida editável, nunca apresentado como oficial. Economia = custo do item − custo do substituto equivalente (fator de rendimento declarado no simulador).</p>
+      <h3>Peso de cada grupo na cesta</h3>
+      <div id="grupos" class="grupos"></div>
+    </section>
+
+    <section id="calor" class="secao">
+      <h2>3 · Mapa de calor da cesta</h2>
+      <p class="lede">Cada bloco é um item: <strong>tamanho = peso no gasto do mês</strong>, <strong>cor = alta no mês</strong> (verde calmo → vermelho crítico, escala logarítmica para o tomate não apagar o resto). Clique num bloco para detalhar e mandar o item para o simulador.</p>
+      <div id="mapa-calor" class="mapa-calor" role="group" aria-label="Mapa de calor dos itens da cesta"></div>
+      <p id="calor-detalhe" class="detalhe" aria-live="polite"></p>
+      <h3>Ranking de altas do mês</h3>
+      <div id="grafico-altas"></div>
+    </section>
+
+    <section id="troca" class="secao">
+      <h2>4 · Simulador de troca, conta aberta</h2>
+      <p class="lede">Escolha o item caro, ajuste preço, quantidade e o preço do substituto. O <strong>fator de equivalência</strong> diz quantas unidades do substituto fazem o papel de 1 do item (osso, rendimento, dose) — é a premissa declarada da conta, e você pode mudá-la.</p>
+      <div class="painel-controles">
+        <div class="controle controle-destaque">
+          <label for="sim-item">Item caro</label>
+          <select id="sim-item"></select>
+          <p class="nota" id="sim-nota"></p>
+        </div>
+        <div class="controle"><label for="sim-preco">Preço do item (R$/un.)</label><input id="sim-preco" type="number" min="0" step="0.1" inputmode="decimal"></div>
+        <div class="controle"><label for="sim-qtd">Quantidade no mês (casa toda)</label><input id="sim-qtd" type="number" min="0" step="0.5" inputmode="decimal"></div>
+        <div class="controle"><label for="sim-preco-sub">Preço do substituto (R$/un.)</label><input id="sim-preco-sub" type="number" min="0" step="0.1" inputmode="decimal"></div>
+        <div class="controle"><label for="sim-fator">Fator de equivalência</label><input id="sim-fator" type="number" min="0.01" step="0.05" inputmode="decimal"></div>
+      </div>
+      <div class="kpis" id="sim-kpis"></div>
+      <p class="detalhe" id="sim-conta" aria-live="polite"></p>
+      <button type="button" id="sim-aplicar" class="botao">Marcar esta troca na cesta</button>
+      <h3>Ranking de trocas que mais economizam</h3>
+      <div class="tabela-wrap"><table id="tabela-trocas">
+        <thead><tr><th>#</th><th>Troca</th><th>Custo atual/mês</th><th>Custo trocado/mês</th><th>Economia/mês</th><th>Economia/ano</th><th>Estado</th></tr></thead>
+        <tbody></tbody></table></div>
+    </section>
+
+    <section id="lista" class="secao">
+      <h2>5 · Lista de compras exportável</h2>
+      <p class="lede">A lista sai com as trocas marcadas já aplicadas — substituto no lugar do item caro, quantidade e custo estimado por linha. Leve no celular, imprima ou mande para quem faz a compra.</p>
+      <div class="filtros">
+        <button type="button" id="exportar-csv" class="botao">Baixar lista (CSV)</button>
+        <button type="button" id="exportar-txt" class="botao botao-claro">Baixar lista (texto)</button>
+        <button type="button" id="exportar-json" class="botao botao-claro">Baixar painel (JSON)</button>
+        <button type="button" id="copiar-lista" class="botao botao-claro">Copiar lista</button>
+      </div>
+      <p id="copia-status" class="detalhe" aria-live="polite"></p>
+      <pre id="lista-preview" class="lista-preview" aria-label="Prévia da lista de compras"></pre>
+    </section>
+
+    <section id="checklist" class="secao">
+      <h2>6 · Checklist da compra inteligente</h2>
+      <p class="lede">A troca certa economiza toda semana, não uma vez só. Marque o que já virou hábito; o progresso fica só nesta página.</p>
+      <p class="detalhe" id="checklist-progresso" aria-live="polite"></p>
+      <ul id="checklist-lista" class="checklist"></ul>
+    </section>
+
+    <section id="metodo" class="secao">
+      <h2>7 · Método, limites e fontes</h2>
+      <div id="fontes-lista"></div>
+      <h3>A conta, sem maquiagem</h3>
+      <p><strong>Custo do item</strong> = preço × quantidade por pessoa × pessoas × fator regional. <strong>Custo da troca</strong> = preço do substituto × quantidade × fator de equivalência. <strong>Economia</strong> = custo do item − custo da troca; por ano, × 12 (premissa: mesmo consumo todo mês). <strong>Alta média da cesta</strong> = média das variações do mês ponderada pelo custo de cada item — mistura dado oficial (tomate, cebola, carnes) com estimativas editáveis dos demais, e o painel declara essa mistura. O mapa de calor usa escala logarítmica na cor para altas extremas não apagarem o resto.</p>
+      <h3>O que fica fora (e por quê)</h3>
+      <p>Preço de prateleira varia por cidade, rede e semana: por isso preço, quantidade, fator regional e fator de equivalência são editáveis e o CSV de preços pagos entra local, sem sair do navegador. A cesta é de referência (20 itens, consumo mensal por pessoa), não a cesta oficial do IBGE nem recomendação nutricional — quem tem restrição alimentar decide a troca com profissional de saúde. Para restaurante e pequeno varejo, a mesma conta vale por prato: quantidade = consumo mensal do insumo, pessoas = 1 “unidade de produção”.</p>
+      <h3>Usar os seus preços</h3>
+      <p>Importe um CSV <code>item;preco;qtd</code> com o id do item (tomate, cebola, carnes, arroz…), preço em R$ (aceita <code>14,90</code>) e quantidade mensal por pessoa. Linhas inválidas são rejeitadas e contadas; item desconhecido não entra. <code>scripts/ingest.mjs</code> valida fora do navegador e <code>data/</code> traz a cesta exportada e o modelo de importação.</p>
+    </section>
+  </main>
+  <footer class="rodape">
+    <p><strong>Cesta que Troca</strong> — painel público, código aberto (MIT), custo zero, sem coleta de dados: esta página não envia nada para servidor nenhum. Oficial é só o que o IBGE divulgou em 11/12/2026; o resto é estimativa editável rotulada.</p>
+    <p>Segurança da informação, LGPD, IA Aplicada, Dados, Cloud e Cybersecurity sem complicar — projeto de portfólio de Manoel Victor Duarte.</p>
+    <p><a href="https://github.com/ManoelVictorD/cesta-que-troca">Código-fonte e dados no GitHub</a> · <a href="data/cesta-exemplo.csv">CSV da cesta de exemplo</a></p>
+  </footer>
+  <script type="module" src="src/app.mjs"></script>
+</body>
+</html>

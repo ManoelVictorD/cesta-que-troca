@@ -1,0 +1,42 @@
+# Trava do canário A49 (baseline v2.15 / regra 39): falha se o README
+# e o THREAT-MODEL não carregarem a URL https do canário plantado —
+# ou, enquanto o plantio estiver bloqueado na rota de criação, a
+# ressalva explícita de não-plantio (exceção declarada, nunca
+# silenciosa). Verificação só por leitura dos arquivos: a URL do
+# canário NUNCA é acessada por este workflow.
+name: Canary trava (A49)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  canary-trava:
+    name: Canário A49 presente ou ressalva explícita
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Conferir README + THREAT-MODEL (leitura, sem acessar a URL)
+        run: |
+          falha=0
+          for arquivo in README.md THREAT-MODEL.md; do
+            if grep -Eq 'https://canarytokens\.(com|org)/' "$arquivo"; then
+              echo "A49 OK: URL https do canário presente em $arquivo (não acessada)."
+            elif grep -Eiq 'NÃO plantada|não está plantada' "$arquivo"; then
+              echo "::warning::A49 exceção declarada: canário não plantado, ressalva explícita em $arquivo — plantio pendente registrado."
+            else
+              echo "::error::A49: $arquivo sem URL https do canário e sem ressalva explícita."
+              falha=1
+            fi
+          done
+          exit $falha

@@ -1,0 +1,472 @@
+{
+  "projeto": "cesta-que-troca",
+  "geradoEm": "2026-12-16",
+  "parametros": {
+    "pessoas": 4,
+    "fatorRegionalPct": 100,
+    "orcamento": 2800
+  },
+  "contextoOficial": [
+    {
+      "id": "alimentacao-mes",
+      "rotulo": "Alimentação e bebidas no IPCA de novembro de 2026",
+      "exibicao": "+1,70%",
+      "periodo": "variação no mês (nov/2026)",
+      "fonte": {
+        "nome": "IBGE — IPCA de novembro de 2026 (divulgação oficial)",
+        "publicadoEm": "11/12/2026",
+        "verificadoEm": "16/12/2026",
+        "url": "https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html"
+      }
+    },
+    {
+      "id": "domicilio-mes",
+      "rotulo": "Alimentação no domicílio — a comida feita em casa",
+      "exibicao": "+2,01%",
+      "periodo": "variação no mês (nov/2026)",
+      "fonte": {
+        "nome": "IBGE — IPCA de novembro de 2026 (divulgação oficial)",
+        "publicadoEm": "11/12/2026",
+        "verificadoEm": "16/12/2026",
+        "url": "https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html"
+      }
+    },
+    {
+      "id": "tomate-mes",
+      "rotulo": "Tomate: a maior alta do mês na cesta",
+      "exibicao": "+43,36%",
+      "periodo": "variação no mês (nov/2026)",
+      "fonte": {
+        "nome": "IBGE — IPCA de novembro de 2026 (divulgação oficial)",
+        "publicadoEm": "11/12/2026",
+        "verificadoEm": "16/12/2026",
+        "url": "https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html"
+      }
+    },
+    {
+      "id": "tomate-ano",
+      "rotulo": "Tomate acumulado em 12 meses — quase triplicou",
+      "exibicao": "+172,04%",
+      "periodo": "variação em 12 meses até nov/2026",
+      "fonte": {
+        "nome": "IBGE — IPCA de novembro de 2026 (divulgação oficial)",
+        "publicadoEm": "11/12/2026",
+        "verificadoEm": "16/12/2026",
+        "url": "https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html"
+      }
+    },
+    {
+      "id": "carnes-mes",
+      "rotulo": "Carnes: alta no mês que pesa no total da cesta",
+      "exibicao": "+3,54%",
+      "periodo": "variação no mês (nov/2026)",
+      "fonte": {
+        "nome": "IBGE — IPCA de novembro de 2026 (divulgação oficial)",
+        "publicadoEm": "11/12/2026",
+        "verificadoEm": "16/12/2026",
+        "url": "https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html"
+      }
+    },
+    {
+      "id": "cebola-mes",
+      "rotulo": "Cebola: a outra alta forte do tempero básico",
+      "exibicao": "+18,40%",
+      "periodo": "variação no mês (nov/2026)",
+      "fonte": {
+        "nome": "IBGE — IPCA de novembro de 2026 (divulgação oficial)",
+        "publicadoEm": "11/12/2026",
+        "verificadoEm": "16/12/2026",
+        "url": "https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html"
+      }
+    }
+  ],
+  "resumo": {
+    "totalSemTrocas": 3322.8,
+    "totalEscolhido": 2660.1600000000003,
+    "economiaMes": 662.6399999999999,
+    "economiaAno": 7951.6799999999985,
+    "variacaoMesPonderadaPct": 4.609481160467075
+  },
+  "itens": [
+    {
+      "id": "tomate",
+      "nome": "Tomate",
+      "grupo": "Hortifruti",
+      "origem": "oficial",
+      "variacaoMesPct": 43.36,
+      "variacao12mPct": 172.04,
+      "precoEfetivo": 14.9,
+      "qtdEfetiva": 12,
+      "custo": 178.8,
+      "trocar": true,
+      "substituto": {
+        "nome": "Extrato de tomate (lata 340 g)",
+        "precoEfetivo": 4.6,
+        "qtd": 8.399999999999999,
+        "custo": 38.63999999999999,
+        "economia": 140.16000000000003
+      }
+    },
+    {
+      "id": "cebola",
+      "nome": "Cebola",
+      "grupo": "Hortifruti",
+      "origem": "oficial",
+      "variacaoMesPct": 18.4,
+      "variacao12mPct": null,
+      "precoEfetivo": 9.8,
+      "qtdEfetiva": 8,
+      "custo": 78.4,
+      "trocar": true,
+      "substituto": {
+        "nome": "Alho + cebolinha (maço)",
+        "precoEfetivo": 3.9,
+        "qtd": 6.4,
+        "custo": 24.96,
+        "economia": 53.440000000000005
+      }
+    },
+    {
+      "id": "carnes",
+      "nome": "Carnes bovinas (acém/patinho)",
+      "grupo": "Proteínas",
+      "origem": "oficial",
+      "variacaoMesPct": 3.54,
+      "variacao12mPct": null,
+      "precoEfetivo": 42.9,
+      "qtdEfetiva": 16,
+      "custo": 686.4,
+      "trocar": true,
+      "substituto": {
+        "nome": "Frango inteiro / coxa e sobrecoxa",
+        "precoEfetivo": 13.9,
+        "qtd": 18.4,
+        "custo": 255.76,
+        "economia": 430.64
+      }
+    },
+    {
+      "id": "arroz",
+      "nome": "Arroz branco tipo 1",
+      "grupo": "Mercearia",
+      "origem": "estimativa",
+      "variacaoMesPct": 0.8,
+      "variacao12mPct": 6.2,
+      "precoEfetivo": 6.4,
+      "qtdEfetiva": 20,
+      "custo": 128,
+      "trocar": false,
+      "substituto": {
+        "nome": "Arroz parboilizado (marca do mercado)",
+        "precoEfetivo": 5.6,
+        "qtd": 20,
+        "custo": 112,
+        "economia": 16
+      }
+    },
+    {
+      "id": "feijao",
+      "nome": "Feijão carioca",
+      "grupo": "Mercearia",
+      "origem": "estimativa",
+      "variacaoMesPct": 1.2,
+      "variacao12mPct": 9.5,
+      "precoEfetivo": 8.9,
+      "qtdEfetiva": 12,
+      "custo": 106.80000000000001,
+      "trocar": false,
+      "substituto": {
+        "nome": "Feijão preto / fradinho",
+        "precoEfetivo": 7.4,
+        "qtd": 12,
+        "custo": 88.80000000000001,
+        "economia": 18
+      }
+    },
+    {
+      "id": "cafe",
+      "nome": "Café torrado e moído",
+      "grupo": "Mercearia",
+      "origem": "estimativa",
+      "variacaoMesPct": 2.4,
+      "variacao12mPct": 28,
+      "precoEfetivo": 32.9,
+      "qtdEfetiva": 8,
+      "custo": 263.2,
+      "trocar": false,
+      "substituto": {
+        "nome": "Café em grão / blend da casa",
+        "precoEfetivo": 24.9,
+        "qtd": 7.2,
+        "custo": 179.28,
+        "economia": 83.91999999999999
+      }
+    },
+    {
+      "id": "oleo",
+      "nome": "Óleo de soja",
+      "grupo": "Mercearia",
+      "origem": "estimativa",
+      "variacaoMesPct": 0.5,
+      "variacao12mPct": 4.1,
+      "precoEfetivo": 7.9,
+      "qtdEfetiva": 8,
+      "custo": 63.2,
+      "trocar": false,
+      "substituto": {
+        "nome": "Óleo composto (uso moderado)",
+        "precoEfetivo": 6.8,
+        "qtd": 6.8,
+        "custo": 46.239999999999995,
+        "economia": 16.960000000000008
+      }
+    },
+    {
+      "id": "acucar",
+      "nome": "Açúcar refinado",
+      "grupo": "Mercearia",
+      "origem": "estimativa",
+      "variacaoMesPct": -0.3,
+      "variacao12mPct": 2,
+      "precoEfetivo": 4.8,
+      "qtdEfetiva": 8,
+      "custo": 38.4,
+      "trocar": false,
+      "substituto": {
+        "nome": "Açúcar cristal",
+        "precoEfetivo": 4.1,
+        "qtd": 8,
+        "custo": 32.8,
+        "economia": 5.600000000000001
+      }
+    },
+    {
+      "id": "macarrao",
+      "nome": "Macarrão espaguete",
+      "grupo": "Mercearia",
+      "origem": "estimativa",
+      "variacaoMesPct": 0.6,
+      "variacao12mPct": 5.4,
+      "precoEfetivo": 5.9,
+      "qtdEfetiva": 16,
+      "custo": 94.4,
+      "trocar": false,
+      "substituto": {
+        "nome": "Macarrão parafuso/penne em oferta",
+        "precoEfetivo": 4.7,
+        "qtd": 16,
+        "custo": 75.2,
+        "economia": 19.200000000000003
+      }
+    },
+    {
+      "id": "farinha",
+      "nome": "Farinha de trigo",
+      "grupo": "Mercearia",
+      "origem": "estimativa",
+      "variacaoMesPct": 0.4,
+      "variacao12mPct": 3.8,
+      "precoEfetivo": 5.4,
+      "qtdEfetiva": 8,
+      "custo": 43.2,
+      "trocar": false,
+      "substituto": {
+        "nome": "Farinha de mandioca / fubá",
+        "precoEfetivo": 4.6,
+        "qtd": 7.2,
+        "custo": 33.12,
+        "economia": 10.080000000000005
+      }
+    },
+    {
+      "id": "leite",
+      "nome": "Leite integral UHT",
+      "grupo": "Laticínios e ovos",
+      "origem": "estimativa",
+      "variacaoMesPct": 1.1,
+      "variacao12mPct": 8.7,
+      "precoEfetivo": 5.8,
+      "qtdEfetiva": 48,
+      "custo": 278.4,
+      "trocar": false,
+      "substituto": {
+        "nome": "Leite em pó (equiv. 1 litro)",
+        "precoEfetivo": 4.9,
+        "qtd": 48,
+        "custo": 235.20000000000002,
+        "economia": 43.19999999999996
+      }
+    },
+    {
+      "id": "ovos",
+      "nome": "Ovos brancos",
+      "grupo": "Laticínios e ovos",
+      "origem": "estimativa",
+      "variacaoMesPct": 1.6,
+      "variacao12mPct": 12.3,
+      "precoEfetivo": 11.9,
+      "qtdEfetiva": 16,
+      "custo": 190.4,
+      "trocar": false,
+      "substituto": {
+        "nome": "Bandeja de 30 ovos (por dúzia equiv.)",
+        "precoEfetivo": 9.8,
+        "qtd": 16,
+        "custo": 156.8,
+        "economia": 33.599999999999994
+      }
+    },
+    {
+      "id": "queijo",
+      "nome": "Queijo muçarela fatiado",
+      "grupo": "Laticínios e ovos",
+      "origem": "estimativa",
+      "variacaoMesPct": 1.9,
+      "variacao12mPct": 10.6,
+      "precoEfetivo": 49.9,
+      "qtdEfetiva": 4,
+      "custo": 199.6,
+      "trocar": false,
+      "substituto": {
+        "nome": "Queijo minas padrão / ricota temperada",
+        "precoEfetivo": 34.9,
+        "qtd": 3.6,
+        "custo": 125.64,
+        "economia": 73.96
+      }
+    },
+    {
+      "id": "manteiga",
+      "nome": "Manteiga com sal",
+      "grupo": "Laticínios e ovos",
+      "origem": "estimativa",
+      "variacaoMesPct": 2.1,
+      "variacao12mPct": 14.2,
+      "precoEfetivo": 13.9,
+      "qtdEfetiva": 8,
+      "custo": 111.2,
+      "trocar": false,
+      "substituto": {
+        "nome": "Margarina culinária / requeijão",
+        "precoEfetivo": 7.9,
+        "qtd": 8,
+        "custo": 63.2,
+        "economia": 48
+      }
+    },
+    {
+      "id": "frango",
+      "nome": "Peito de frango",
+      "grupo": "Proteínas",
+      "origem": "estimativa",
+      "variacaoMesPct": 1.4,
+      "variacao12mPct": 7.9,
+      "precoEfetivo": 21.9,
+      "qtdEfetiva": 12,
+      "custo": 262.79999999999995,
+      "trocar": false,
+      "substituto": {
+        "nome": "Coxa e sobrecoxa com osso",
+        "precoEfetivo": 12.9,
+        "qtd": 15,
+        "custo": 193.5,
+        "economia": 69.29999999999995
+      }
+    },
+    {
+      "id": "sardinha",
+      "nome": "Sardinha em lata",
+      "grupo": "Proteínas",
+      "origem": "estimativa",
+      "variacaoMesPct": 0.9,
+      "variacao12mPct": 6.8,
+      "precoEfetivo": 6.9,
+      "qtdEfetiva": 16,
+      "custo": 110.4,
+      "trocar": false,
+      "substituto": {
+        "nome": "Atum ralado em oferta",
+        "precoEfetivo": 5.9,
+        "qtd": 16,
+        "custo": 94.4,
+        "economia": 16
+      }
+    },
+    {
+      "id": "batata",
+      "nome": "Batata inglesa",
+      "grupo": "Hortifruti",
+      "origem": "estimativa",
+      "variacaoMesPct": 4.8,
+      "variacao12mPct": 21.5,
+      "precoEfetivo": 7.6,
+      "qtdEfetiva": 16,
+      "custo": 121.6,
+      "trocar": true,
+      "substituto": {
+        "nome": "Batata-doce / mandioca",
+        "precoEfetivo": 5.2,
+        "qtd": 16,
+        "custo": 83.2,
+        "economia": 38.39999999999999
+      }
+    },
+    {
+      "id": "cenoura",
+      "nome": "Cenoura",
+      "grupo": "Hortifruti",
+      "origem": "estimativa",
+      "variacaoMesPct": 2.2,
+      "variacao12mPct": 11.4,
+      "precoEfetivo": 6.8,
+      "qtdEfetiva": 8,
+      "custo": 54.4,
+      "trocar": false,
+      "substituto": {
+        "nome": "Abóbora cabotiá",
+        "precoEfetivo": 4.9,
+        "qtd": 8.8,
+        "custo": 43.120000000000005,
+        "economia": 11.279999999999994
+      }
+    },
+    {
+      "id": "banana",
+      "nome": "Banana prata",
+      "grupo": "Hortifruti",
+      "origem": "estimativa",
+      "variacaoMesPct": 1.8,
+      "variacao12mPct": 9.9,
+      "precoEfetivo": 6.9,
+      "qtdEfetiva": 16,
+      "custo": 110.4,
+      "trocar": false,
+      "substituto": {
+        "nome": "Banana nanica / fruta da estação",
+        "precoEfetivo": 5.4,
+        "qtd": 16,
+        "custo": 86.4,
+        "economia": 24
+      }
+    },
+    {
+      "id": "pao",
+      "nome": "Pão francês",
+      "grupo": "Padaria",
+      "origem": "estimativa",
+      "variacaoMesPct": 0.7,
+      "variacao12mPct": 5.9,
+      "precoEfetivo": 16.9,
+      "qtdEfetiva": 12,
+      "custo": 202.79999999999998,
+      "trocar": false,
+      "substituto": {
+        "nome": "Pão de forma / goma de tapioca",
+        "precoEfetivo": 11.9,
+        "qtd": 10.8,
+        "custo": 128.52,
+        "economia": 74.27999999999997
+      }
+    }
+  ]
+}

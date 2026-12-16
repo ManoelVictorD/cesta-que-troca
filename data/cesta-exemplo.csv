@@ -1,0 +1,24 @@
+# Cesta que Troca — lista para 4 pessoa(s); fator regional 100%
+# Total escolhido: R$ 2.660,16; sem trocas: R$ 3.322,80; economia estimada: R$ 662,64/mês
+# Oficial: IBGE IPCA nov/2026 (11/12/2026). Preços demais: estimativa editável do usuário.
+item;comprar;unidade;quantidade;preco_unitario_rs;custo_rs;origem_dado;observacao
+Tomate;Extrato de tomate (lata 340 g);lata;8,4;4,60;38,64;oficial;"troca por Tomate: No molho e no refogado rende igual; na salada, troque por cenoura ralada."
+Cebola;Alho + cebolinha (maço);maço;6,4;3,90;24,96;oficial;"troca por Cebola: Base de tempero equivalente para refogado; reduza a cebola à metade em vez de cortar tudo."
+Carnes bovinas (acém/patinho);Frango inteiro / coxa e sobrecoxa;kg;18,4;13,90;255,76;oficial;troca por Carnes bovinas (acém/patinho): Mesma refeição, outra proteína: trocar metade dos kg do mês já corta a conta sem sumir a carne.
+Arroz branco tipo 1;Arroz branco tipo 1;kg;20;6,40;128,00;estimativa;preço estimativa editável
+Feijão carioca;Feijão carioca;kg;12;8,90;106,80;estimativa;preço estimativa editável
+Café torrado e moído;Café torrado e moído;500 g;8;32,90;263,20;estimativa;preço estimativa editável
+Óleo de soja;Óleo de soja;900 ml;8;7,90;63,20;estimativa;preço estimativa editável
+Açúcar refinado;Açúcar refinado;kg;8;4,80;38,40;estimativa;preço estimativa editável
+Macarrão espaguete;Macarrão espaguete;500 g;16;5,90;94,40;estimativa;preço estimativa editável
+Farinha de trigo;Farinha de trigo;kg;8;5,40;43,20;estimativa;preço estimativa editável
+Leite integral UHT;Leite integral UHT;litro;48;5,80;278,40;estimativa;preço estimativa editável
+Ovos brancos;Ovos brancos;dúzia;16;11,90;190,40;estimativa;preço estimativa editável
+Queijo muçarela fatiado;Queijo muçarela fatiado;kg;4;49,90;199,60;estimativa;preço estimativa editável
+Manteiga com sal;Manteiga com sal;200 g;8;13,90;111,20;estimativa;preço estimativa editável
+Peito de frango;Peito de frango;kg;12;21,90;262,80;estimativa;preço estimativa editável
+Sardinha em lata;Sardinha em lata;lata;16;6,90;110,40;estimativa;preço estimativa editável
+Batata inglesa;Batata-doce / mandioca;kg;16;5,20;83,20;estimativa;troca por Batata inglesa: Assada ou no purê, a troca mantém o prato e corta o item em alta.
+Cenoura;Cenoura;kg;8;6,80;54,40;estimativa;preço estimativa editável
+Banana prata;Banana prata;kg;16;6,90;110,40;estimativa;preço estimativa editável
+Pão francês;Pão francês;kg;12;16,90;202,80;estimativa;preço estimativa editável
