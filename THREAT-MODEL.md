@@ -28,7 +28,7 @@ Site estático de BI (cesta de compras × IPCA) no GitHub Pages. Sem back-end, s
 
 ## A57–A64 (catálogo, baseline v2.17+)
 
-- **A57 Cobertura por catálogo:** ameaças acima mapeadas às classes do catálogo do portfólio; cobertura absoluta **não** é declarada — gaps nomeados: canário A49 pendente (abaixo) e DAST só baseline (ZAP), sem teste autenticado porque não há autenticação.
+- **A57 Cobertura por catálogo:** ameaças acima mapeadas às classes do catálogo do portfólio; cobertura absoluta **não** é declarada — gap nomeado: DAST só baseline (ZAP), sem teste autenticado porque não há autenticação.
 - **A58 ASVS por risco:** superfície pública sem dado pessoal → nível 1 como referência (validação de entrada, CSP, sem segredo no cliente); itens de sessão/criptografia de servidor são N/A.
 - **A59 LLM/agente/MCP:** N/A — nenhum modelo, agente ou MCP neste projeto; nenhuma entrada vira prompt.
 - **A60 KEV ∩ inventário:** inventário = `package-lock.json` (1 devDependency) + actions pinadas; Dependabot alerts + Trivy + `npm audit` no CI cruzam vulnerabilidade conhecida a cada push/semana.
@@ -39,7 +39,7 @@ Site estático de BI (cesta de compras × IPCA) no GitHub Pages. Sem back-end, s
 
 ## Canário A49
 
-A canary token tipo URL **não está plantada** neste repo — ressalva explícita: uma tentativa de criação foi feita na construção (16/12/2026) e a rota não retornou URL utilizável neste ambiente. Nenhuma URL de canário foi inventada nem acessada. Plantio pendente em commit próprio (README + este arquivo, URL https, conferência só por leitura). A trava `canary-trava` falha se sumirem a URL **e** a ressalva.
+- **Canary token (A49) plantado em 16/12/2026:** https://h9pm9p8dy853r615c8g0nzi9s.canarytokens.com/ — tripwire de detecção (web bug, memo conforme o repositório); se alguém acessar, o alerta chega ao e-mail do mantenedor. Nunca acessada por nós; a trava `canary-trava` confere a presença aqui e no README sem acessar a URL.
 
 ## Limites honestos
 

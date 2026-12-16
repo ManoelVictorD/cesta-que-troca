@@ -53,7 +53,7 @@ Importação de preços: CSV `item;preco;qtd` (id do item, preço em R$ aceitand
 
 Baseline de segurança aplicada desde o nascimento: CI com testes, Gitleaks (histórico completo, config com `[extend]` — trava A51), TruffleHog com verificação de validade, Semgrep + CodeQL (security-extended), Trivy, zizmor, SBOM CycloneDX, actions fixadas por SHA com `actions.lock` verificado, console silencioso (A39), ZAP DAST contra o site, Socket Firewall, pre-commit, Dependabot com cooldown, `security.txt`, CODEOWNERS (incl. pastas de agente, A70) e trava do canário A49. Ver [SECURITY.md](SECURITY.md), [THREAT-MODEL.md](THREAT-MODEL.md) e [INCIDENT-RESPONSE.md](INCIDENT-RESPONSE.md).
 
-- **Canary token (A49): NÃO plantada neste repo — ressalva explícita (exceção declarada).** Uma tentativa de criação do token tipo URL foi feita nesta construção (16/12/2026) e não retornou URL utilizável (a rota de criação não completou neste ambiente, como registrado nos lotes anteriores); nenhuma URL de canário foi inventada nem acessada. Plantio pendente: criar o token e registrar a URL https aqui e no THREAT-MODEL em commit próprio; a trava `canary-trava` cobra a presença ou esta ressalva a cada push.
+- **Canary token (A49) plantado em 16/12/2026:** https://h9pm9p8dy853r615c8g0nzi9s.canarytokens.com/ — tripwire de detecção (web bug, memo conforme o repositório); se alguém acessar, o alerta chega ao e-mail do mantenedor. Nunca acessada por nós; a trava `canary-trava` confere a presença aqui e no THREAT-MODEL sem acessar a URL.
 
 ## Licença
 
