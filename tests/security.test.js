@@ -39,11 +39,11 @@ test("placeholder de teste só em pedaços, nunca URI literal (regra 40)", () =>
   }
 });
 
-test("canary A49 plantada ou ressalva explícita em README+THREAT-MODEL", () => {
+test("canary A49 plantada em README+THREAT-MODEL", () => {
   for (const arquivo of ["README.md", "THREAT-MODEL.md"]) {
     const texto = ler(arquivo);
     assert.match(texto, /canary/i, arquivo);
-    const plantada = /https:\/\/canarytokens\.(com|org)\//.test(texto);
+    const plantada = /https:\/\/[a-z0-9]+\.canarytokens\.com\//.test(texto);
     const ressalva = /NÃO plantada|não está plantada/i.test(texto);
     assert.ok(plantada || ressalva, `${arquivo}: nem URL https do canário nem ressalva`);
   }

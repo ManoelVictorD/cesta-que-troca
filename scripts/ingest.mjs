@@ -29,3 +29,4 @@ if (erro) {
 writeFileSync(saida, JSON.stringify(edicoes, null, 2) + "\n", "utf8");
 console.log(`${Object.keys(edicoes).length} itens válidos gravados em ${saida}; ${rejeitadas.length} linhas rejeitadas.`);
 for (const r of rejeitadas.slice(0, 20)) console.log(`  linha ${r.numero}: ${r.motivo}`);
+
