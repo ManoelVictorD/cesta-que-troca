@@ -222,7 +222,9 @@ export function formatarQtd(v) {
 }
 
 function escaparCsv(campo) {
-  const t = String(campo ?? "");
+  let t = String(campo ?? "");
+  // Neutraliza fórmula de planilha (prefixo = + - @, com espaço líder).
+  if (/^\s*[=+@-]/.test(t) && !/^\s*-\d/.test(t)) t = `'${t}`;
   return /[";\n]/.test(t) ? `"${t.replaceAll('"', '""')}"` : t;
 }
 

@@ -1,5 +1,9 @@
 # Changelog — Cesta que Troca
 
+## Não lançado
+
+- Correções da auditoria quíntupla de 16/12/2026: serve local com trava de Host/Origin anti-rebinding e confinamento de caminho com separador (com testes), trava de canário estrita (ressalva não passa), teto de tamanho antes de ler CSV importado, exportação neutralizando fórmula, matriz de 40 camadas e 57 testes.
+
 ## 1.0.0 — 2026-12-16
 
 - Nascimento do projeto (lote GitHub 16/12, BI & Dashboards): painel imersivo da cesta de compras com IPCA nov/2026 (IBGE, 11/12/2026) — alimentação +1,70%, domicílio +2,01%, tomate +43,36%/+172,04%, carnes +3,54%, cebola +18,40% — cada número oficial com fonte e data; demais itens como estimativa editável rotulada.

@@ -47,6 +47,10 @@ test("canary A49 plantada ou ressalva explícita em README+THREAT-MODEL", () => 
     const ressalva = /NÃO plantada|não está plantada/i.test(texto);
     assert.ok(plantada || ressalva, `${arquivo}: nem URL https do canário nem ressalva`);
   }
+  // Trava estrita: ressalva no texto NÃO faz o workflow passar.
+  const trava = ler(".github/workflows/canary-trava.yml");
+  assert.ok(!trava.includes("::warning::"), "canary-trava não pode aceitar ressalva com warning");
+  assert.match(trava, /exit 1/);
 });
 
 test("nascimento: CODEOWNERS A70, INCIDENT-RESPONSE, MATRIZ-TESTES A65", () => {

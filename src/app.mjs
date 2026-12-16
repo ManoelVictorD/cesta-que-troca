@@ -350,6 +350,11 @@ function ligarControles() {
   $("importar-csv").addEventListener("change", async (e) => {
     const arquivo = e.target.files?.[0];
     if (!arquivo) return;
+    // Teto conferido ANTES de carregar o arquivo inteiro na memória.
+    if (arquivo.size > 1_000_000) {
+      $("importacao-status").textContent = "Importação recusada: arquivo acima do teto de 1 MB.";
+      return;
+    }
     const texto = await arquivo.text();
     const { edicoes, rejeitadas, erro } = parseCsvPrecos(texto, CESTA.map((i) => i.id));
     if (erro) {

@@ -1,28 +1,48 @@
-# Matriz de Testes (A65) — Cesta que Troca
+# Matriz de testes — Cesta que Troca (A65)
 
-Honesta por construção: camada só é declarada com evidência localizável (arquivo/comando/run); o resto é **GAP** com dono e prazo, ou **N/A** por superfície inexistente — nunca por improbabilidade.
+57 testes reais do runner (`npm test`), incluindo as regressões do serve local da auditoria de 16/12/2026.
+
+Regra: camada só é declarada com evidência localizável (arquivo de teste, job de CI ou leitura ao vivo); o resto é **GAP** nomeado ou **N/A** por superfície inexistente — nunca por improbabilidade, custo ou conveniência. Enumeração completa das 40 camadas da matriz vigente.
 
 | Camada | Estado | Evidência / justificativa |
 |---|---|---|
-| Unidade (núcleo puro) | ✅ | `tests/analytics.test.js` — conta, trocas, calor, exportações, origem oficial×estimativa |
-| Integração (pipeline CSV) | ✅ | `tests/pipeline.test.js` — parser defensivo, rejeições contadas |
-| Fuzz/property | ✅ | `tests/fuzz.test.js` — 2000 simulador, 2000 parâmetros, 500 cesta, 1000 parser, seed fixa |
-| Segurança estática (repo) | ✅ | `tests/security.test.js` — CSP, anti-XSS, A51, placeholder em pedaços, canário/ressalva, CODEOWNERS, workflows SHA/timeout, cooldown, lock |
-| E2E navegador + console A39 | ✅ | `scripts/console-check.mjs` (Playwright headless, interação real) local + job `console` no CI |
-| Lint/sintaxe | ✅ | `node --check` em todos os `.mjs` (job `test` do CI); sem dependência de lint externa — GAP nomeado: ESLint não adotado (superfície pequena, `node --check` + testes cobrem; dono: mantenedor, revisitar se `src/` crescer) |
-| SAST | ✅ | Semgrep ERROR + CodeQL security-extended (SARIF) no CI |
-| SCA/dependências | ✅ | `npm audit`, Trivy fs, Dependabot + cooldown, Socket Firewall, SBOM CycloneDX |
-| Segredos | ✅ | Gitleaks histórico + trava A51, TruffleHog validade, pre-commit, push protection |
-| DAST | ✅ | ZAP baseline contra o Pages (job `zap`, falha em HIGH) |
-| Acessibilidade | ⚠️ parcial | skip-link, labels/aria-labels, foco visível por outline nos blocos, contraste da paleta conferido visualmente — GAP: sem auditoria automatizada (axe) no CI; dono: mantenedor, prazo: próxima passada de auditoria do lote |
-| Performance | ⚠️ parcial | site estático sem runtime de terceiro, peso pequeno por construção — GAP: sem orçamento Lighthouse no CI; dono: mantenedor, prazo: próxima passada |
-| Visual/regressão de screenshot | ⚠️ GAP | conferência visual manual na construção; sem snapshot automatizado — dono: mantenedor |
-| Contrato/API | N/A | sem API/back-end |
-| Banco/migração | N/A | sem banco |
-| Autenticação/sessão | N/A | sem login |
-| Carga/stress | N/A | estático no Pages; cálculo local limitado por tetos do parser |
-| Mobile nativo/IoT/firmware/HIL | N/A | superfície inexistente |
-| IA/LLM eval adversarial | N/A | nenhum modelo/agente (A59) |
-| Caos/resiliência | N/A | sem serviço próprio; uptime monitorado (A28) |
-
-Comando único local: `npm test` (unidade+integração+fuzz+segurança) e `npm run console-check` com `node scripts/serve.mjs <porta>` no ar.
+| Unidade | ✅ | 57 testes do runner (`npm test`): analytics, pipeline, fuzz, segurança, serve |
+| Componente | GAP nomeado | sem teste de componente isolado da UI — dono: mantenedor |
+| Integração | ✅ | pipeline CSV completo (`tests/pipeline.test.js`) |
+| Contrato/API | N/A | sem API/back-end; contrato é o CSV de importação, testado no pipeline |
+| Sistema | ✅ | fluxo importar→simular→exportar nos testes + console-check |
+| E2E/UI | ✅ | Playwright headless com interação real (`scripts/console-check.mjs`) local + CI |
+| Acessibilidade | GAP nomeado | skip-link/labels/foco/contraste conferidos; sem axe no CI — dono: mantenedor, prazo: próxima passada |
+| Visual/regressão | GAP nomeado | conferência visual manual; sem snapshot automatizado — dono: mantenedor |
+| Performance | GAP nomeado | site estático leve por construção; sem orçamento Lighthouse no CI — dono: mantenedor |
+| Carga | N/A | estático no Pages; cálculo local limitado por tetos do parser |
+| Estresse | GAP nomeado | tetos de parser testados; sem estresse de UI com cesta máxima |
+| Soak | N/A | página estática sem processo de longa duração |
+| Spike | N/A | sem serviço próprio para pico |
+| Segurança SAST | ✅ | Semgrep ERROR + CodeQL security-extended + `tests/security.test.js` |
+| Segurança DAST | ✅ | ZAP baseline contra o Pages (falha em HIGH) |
+| Segurança IAST | N/A | sem aplicação servida instrumentável |
+| SCA | ✅ | npm audit, Trivy fs, Dependabot com cooldown, Socket Firewall, SBOM CycloneDX |
+| Secret scan | ✅ | Gitleaks histórico + trava A51, TruffleHog, pre-commit |
+| Fuzz | ✅ | `tests/fuzz.test.js` (simulador/parâmetros/cesta/parser, seed fixa) |
+| Pentest | GAP nomeado | sem pentest dedicado; serve local com trava Host/Origin testada — dono: mantenedor |
+| Mutação | GAP nomeado | sem mutation testing — dono: mantenedor |
+| Property-based | ✅ | fuzz com invariantes e seed fixa (`tests/fuzz.test.js`) |
+| Snapshot | GAP nomeado | sem snapshot de saída automatizado |
+| Compatibilidade | GAP nomeado | Node pinado; sem matriz de navegadores |
+| Dispositivo | GAP nomeado | sem teste em dispositivo real |
+| Responsivo | GAP nomeado | sem teste de breakpoint automatizado |
+| Offline/PWA | GAP nomeado | sem PWA/service worker; página estática sem estado de servidor |
+| Migração/dados | N/A | sem banco; dados versionados em `data/` |
+| Backup/restore | N/A | sem persistência do usuário além do navegador; exportação CSV/JSON testada |
+| Caos/resiliência | GAP nomeado | sem injeção de falha; uptime monitorado (A28) |
+| Observabilidade | ✅ | uptime do Pages; zero coleta/telemetria |
+| Aceitação/UAT | GAP nomeado | sem UAT formal |
+| Regressão | ✅ | suíte completa a cada mudança (`npm test` no CI) + `tests/serve.test.js` |
+| Smoke/sanidade | ✅ | uptime + console-check no CI |
+| Exploratório | GAP nomeado | sem sessão charter registrada |
+| i18n | N/A | produto pt-BR por desenho (IPCA/cesta brasileira) |
+| Usabilidade | GAP nomeado | sem teste com usuário |
+| Conformidade LGPD | ✅ | cálculo 100% local, sem coleta; CSV importado não sai do navegador |
+| Firmware/HIL | N/A | superfície inexistente |
+| Console silencioso (A39) | ✅ | console-check Playwright + CSP `connect-src 'none'` |
