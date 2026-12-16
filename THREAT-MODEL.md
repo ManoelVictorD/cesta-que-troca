@@ -44,3 +44,7 @@ Site estático de BI (cesta de compras × IPCA) no GitHub Pages. Sem back-end, s
 ## Limites honestos
 
 Preço de prateleira e variação de item sem divulgação do IBGE são estimativas editáveis — o modelo de ameaça inclui o próprio painel induzir decisão errada se o usuário não trocar pelos preços dele; por isso o rótulo, a conta aberta e o fator declarado. ZAP baseline não substitui pentest; Pages não permite headers de segurança (compensado com CSP meta + frame-buster).
+
+## Canário A49
+
+Canary token (web bug) A49 plantado em 16/12/2026 — tripwire de detecção: https://canarytokens.com/feedback/traffic/krq98ewtiqzko9vu4e0x6q665/submit.aspx (URL nunca acessada pela manutenção; o workflow `canary-trava.yml` confere a presença nos dois arquivos e falha se ela sumir em silêncio).

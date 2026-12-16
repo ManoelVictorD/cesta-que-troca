@@ -58,3 +58,7 @@ Baseline de segurança aplicada desde o nascimento: CI com testes, Gitleaks (his
 ## Licença
 
 MIT — ver [LICENSE](LICENSE). Projeto de portfólio de Manoel Victor Duarte: segurança da informação, LGPD, IA Aplicada, Dados, Cloud e Cybersecurity sem complicar.
+
+## Canário A49
+
+Canary token (web bug) A49 plantado em 16/12/2026 — tripwire de detecção: https://canarytokens.com/feedback/traffic/krq98ewtiqzko9vu4e0x6q665/submit.aspx (URL nunca acessada pela manutenção; o workflow `canary-trava.yml` confere a presença nos dois arquivos e falha se ela sumir em silêncio).
