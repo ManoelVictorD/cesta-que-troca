@@ -1,6 +1,7 @@
 {
   "description": "Painel BI da cesta de compras com o IPCA de novembro/2026 (IBGE, 11/12/2026): alimentação +1,70%, domicílio +2,01%, tomate +43,36% no mês e +172,04% em 12 meses, carnes +3,54%, cebola +18,40%. Mapa de calor por item, simulador de troca com a conta aberta e lista de compras exportável. Oficial com fonte e data; preço de prateleira é estimativa editável rotulada. Site estático, zero dependência de runtime.",
   "devDependencies": {
+    "@stryker-mutator/core": "^10.1.1",
     "playwright-core": "^1.55.0"
   },
   "engines": {
@@ -13,7 +14,9 @@
     "export-data": "node scripts/export-data.mjs",
     "ingest": "node scripts/ingest.mjs",
     "serve": "node scripts/serve.mjs 4173",
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/*.test.js",
+    "test:coverage": "node --experimental-test-coverage --test-coverage-include='src/analytics.mjs' --test-coverage-include='src/pipeline.mjs' --test-coverage-include='src/data.mjs' --test-coverage-lines=99 --test-coverage-branches=81 --test-coverage-functions=100 --test tests/*.test.js",
+    "test:mutation": "stryker run"
   },
   "type": "module",
   "version": "1.0.0"
