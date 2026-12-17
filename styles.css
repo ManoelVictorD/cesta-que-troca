@@ -3,7 +3,7 @@
    mostarda. Sem paleta de outro projeto, sem cara de dashboard genérico. */
 :root{
   --papel:#FBF3E4; --papel-2:#F4E7CF; --cartao:#FFFDF7; --tinta:#2B1A12;
-  --tinta-suave:#6B4A38; --tomate:#D6452B; --tomate-escuro:#A93220;
+  --tinta-suave:#6B4A38; --tomate:#C23A22; --tomate-escuro:#A93220;
   --folha:#2E7D4F; --folha-claro:#DDEEDD; --mostarda:#E9A13B;
   --linha:#E3D2B4; --sombra:0 10px 28px rgba(90,50,20,.14);
   --raio:16px;
@@ -67,7 +67,7 @@ h3{font-family:Georgia,serif;color:#5C2A16;margin:1.6rem 0 .6rem}
 .botao-claro{background:var(--cartao);color:var(--tomate-escuro);border:1.5px solid var(--tomate)}
 .botao-claro:hover{background:#FDECE7}
 .detalhe{font-size:1rem;color:#4A2E1E;min-height:1.4em}
-.tabela-wrap{overflow-x:auto;border:1px solid var(--linha);border-radius:var(--raio);background:var(--cartao);box-shadow:var(--sombra)}
+.tabela-wrap{overflow-x:auto;max-width:100%;border:1px solid var(--linha);border-radius:var(--raio);background:var(--cartao);box-shadow:var(--sombra)}
 table{border-collapse:collapse;width:100%;min-width:760px;font-size:.94rem}
 th{background:#5C2A16;color:#FFF6E6;text-align:left;padding:.65rem .7rem;font-weight:700}
 td{padding:.55rem .7rem;border-top:1px solid var(--linha);vertical-align:middle}
@@ -78,7 +78,7 @@ td input[type=checkbox]{width:20px;height:20px;accent-color:var(--folha);cursor:
 .selo-oficial{background:var(--tomate);color:#fff}
 .selo-estimativa{background:var(--papel-2);color:#7A5510;border:1px dashed var(--mostarda)}
 .var{font-weight:700}
-.var-critico{color:var(--tomate-escuro)} .var-alto{color:#C25E10}
+.var-critico{color:var(--tomate-escuro)} .var-alto{color:#A34D0C}
 .var-atencao{color:#9A6B0F} .var-calmo{color:var(--tinta-suave)} .var-queda{color:var(--folha)}
 .grupos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
 .grupo{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);padding:.9rem 1rem;box-shadow:var(--sombra)}
@@ -92,10 +92,11 @@ td input[type=checkbox]{width:20px;height:20px;accent-color:var(--folha);cursor:
 .bloco:hover{outline:3px solid var(--tinta)}
 .bloco .b-nome{font-weight:800;font-size:1rem;line-height:1.2}
 .bloco .b-var{font-family:Georgia,serif;font-size:1.35rem;font-weight:700}
-.bloco .b-custo{font-size:.82rem;opacity:.92}
+.bloco .b-custo{font-size:.82rem}
 .bloco .b-selo{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
 .calor-0{background:#4C956C}.calor-1{background:#7FB069}.calor-2{background:#E9A13B}
-.calor-3{background:#E07B39}.calor-4{background:#D6452B}.calor-5{background:#8F1D10}
+.calor-0,.calor-1,.calor-2,.calor-3{color:#241105}
+.calor-3{background:#E07B39}.calor-4{background:#C23A22}.calor-5{background:#8F1D10}
 .barra-linha{display:grid;grid-template-columns:170px 1fr 92px;gap:.7rem;align-items:center;margin:.35rem 0;font-size:.94rem}
 .barra-trilho{background:var(--papel-2);border-radius:999px;height:20px;overflow:hidden}
 .barra-preenchida{height:100%;background:linear-gradient(90deg,var(--mostarda),var(--tomate));border-radius:999px}
@@ -120,3 +121,5 @@ h1,h2{font-family:inherit;letter-spacing:-.02em}
 section,article,.card,.cartao{border-radius:12px}
 button,.botao{border-radius:12px}
 header{border-bottom:4px solid #3f6212}
+/* Fechamento 17/12/2026: link longo da fonte não estoura o mobile. */
+a{overflow-wrap:anywhere}

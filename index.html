@@ -25,7 +25,8 @@
       </nav>
     </div>
   </header>
-  <main id="conteudo">
+  <main id="conteudo" aria-busy="true">
+    <p id="estado-carregando" role="status" aria-live="polite">Carregando a cesta com os preços oficiais do IBGE…</p>
     <section id="oficial" class="secao">
       <h2>1 · O dado oficial, sem maquiagem</h2>
       <p class="lede">Só estes números são oficiais — IBGE, IPCA de novembro de 2026, divulgado em 11/12/2026. Todo o resto do painel (preços de prateleira, quantidades, demais variações) é <strong>estimativa editável</strong> e vem rotulado como tal.</p>
@@ -72,8 +73,8 @@
         <div class="campo"><label for="importar-csv">Importar seus preços (CSV item;preco;qtd)</label><input id="importar-csv" type="file" accept=".csv,text/csv"></div>
         <button type="button" id="restaurar" class="botao botao-claro">Voltar às estimativas de partida</button>
       </div>
-      <p id="importacao-status" class="detalhe" aria-live="polite"></p>
-      <div class="tabela-wrap"><table id="tabela-cesta">
+      <p id="importacao-status" class="detalhe" role="status" aria-live="polite"></p>
+      <div class="tabela-wrap" tabindex="0" role="region" aria-label="Tabela da cesta (role para ver todas as colunas)"><table id="tabela-cesta">
         <thead><tr><th>Item</th><th>Grupo</th><th>Preço (R$/un.)</th><th>Qtd/mês</th><th>Custo/mês</th><th>Var. mês</th><th>Var. 12 meses</th><th>Origem</th><th>Substituto</th><th>Economia se trocar</th><th>Trocar?</th></tr></thead>
         <tbody></tbody></table></div>
       <p class="nota">Preço e quantidade são editáveis direto na tabela (quantidade = por pessoa/mês; o custo já multiplica pelas pessoas). “Oficial” = variação divulgada pelo IBGE em 11/12/2026; “estimativa” = valor de partida editável, nunca apresentado como oficial. Economia = custo do item − custo do substituto equivalente (fator de rendimento declarado no simulador).</p>
@@ -108,7 +109,7 @@
       <p class="detalhe" id="sim-conta" aria-live="polite"></p>
       <button type="button" id="sim-aplicar" class="botao">Marcar esta troca na cesta</button>
       <h3>Ranking de trocas que mais economizam</h3>
-      <div class="tabela-wrap"><table id="tabela-trocas">
+      <div class="tabela-wrap" tabindex="0" role="region" aria-label="Tabela de trocas (role para ver todas as colunas)"><table id="tabela-trocas">
         <thead><tr><th>#</th><th>Troca</th><th>Custo atual/mês</th><th>Custo trocado/mês</th><th>Economia/mês</th><th>Economia/ano</th><th>Estado</th></tr></thead>
         <tbody></tbody></table></div>
     </section>
@@ -123,7 +124,7 @@
         <button type="button" id="copiar-lista" class="botao botao-claro">Copiar lista</button>
       </div>
       <p id="copia-status" class="detalhe" aria-live="polite"></p>
-      <pre id="lista-preview" class="lista-preview" aria-label="Prévia da lista de compras"></pre>
+      <pre id="lista-preview" class="lista-preview" tabindex="0" role="region" aria-label="Prévia da lista de compras (role para ver tudo)"></pre>
     </section>
 
     <section id="checklist" class="secao">

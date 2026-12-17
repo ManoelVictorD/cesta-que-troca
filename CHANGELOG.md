@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- Fechamento total 17/12/2026 (grupo 8): estados de UI carregando/vazio/erro reais e testados, gate visual no CI (axe critical/serious = 0, console zero, overflow zero, regressão 1440/768/390 com baselines olhadas), correções de contraste/overflow na raiz preservando a identidade, testes antecipatórios (A109), matriz de cobertura (A108) e vereditos de especialistas ESP-01–21 (A110) em docs/ESPECIALISTAS.md.
+
 - Correções da auditoria quíntupla de 16/12/2026: serve local com trava de Host/Origin anti-rebinding e confinamento de caminho com separador (com testes), trava de canário estrita (ressalva não passa), teto de tamanho antes de ler CSV importado, exportação neutralizando fórmula, matriz de 40 camadas e 57 testes.
 
 ## 1.0.0 — 2026-12-16

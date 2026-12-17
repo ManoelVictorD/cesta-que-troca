@@ -11,9 +11,15 @@ import { parseCsvPrecos } from "./pipeline.mjs";
 
 // Frame-buster (Pages não permite header frame-ancestors; A39/A7).
 if (window.top !== window.self) {
-  try { window.top.location = window.self.location; } catch { /* cross-origin: segue */ }
+  try { if (window.top) window.top.location.href = window.self.location.href; } catch { /* cross-origin: segue */ }
 }
 
+/**
+ * Busca por id com tipo aberto: os ids são do index.html deste repo e os
+ * elementos variam (input/select/button); o restante do arquivo é
+ * conferido por tsc --checkJs (npm run typecheck, A107).
+ * @type {(id: string) => any}
+ */
 const $ = (id) => document.getElementById(id);
 function el(tag, classe, texto) {
   const n = document.createElement(tag);
@@ -177,7 +183,6 @@ function renderCalor(ls) {
     const bloco = el("button", `bloco ${classeCalor(l.variacaoMes)}`);
     bloco.type = "button";
     bloco.style.flex = `1 1 ${Math.max(120, Math.min(340, peso * 22))}px`;
-    bloco.setAttribute("aria-label", `${l.nome}: ${formatarPct(l.variacaoMes)} no mês, custo ${formatarBRL(l.custo)}`);
     bloco.append(
       el("span", "b-selo", l.origem === "oficial" ? "oficial IBGE" : "estimativa"),
       el("span", "b-nome", l.nome),
@@ -286,6 +291,9 @@ function renderLista(ls) {
 }
 
 function atualizar() {
+  const carregando = $("estado-carregando");
+  if (carregando) carregando.hidden = true;
+  $("conteudo").setAttribute("aria-busy", "false");
   const ls = linhas();
   renderResumo(ls);
   renderTabela(ls);
@@ -358,7 +366,8 @@ function ligarControles() {
     const texto = await arquivo.text();
     const { edicoes, rejeitadas, erro } = parseCsvPrecos(texto, CESTA.map((i) => i.id));
     if (erro) {
-      $("importacao-status").textContent = `Importação recusada: ${erro}. ${rejeitadas.length} linha(s) rejeitada(s).`;
+      $("importacao-status").setAttribute("role", "alert");
+      $("importacao-status").textContent = `Erro de importação recusada: ${erro}. ${rejeitadas.length} linha(s) rejeitada(s).`;
       return;
     }
     for (const [id, ed] of Object.entries(edicoes)) {
