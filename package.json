@@ -24,7 +24,9 @@
     "test:mutation": "stryker run",
     "visual-check": "node scripts/visual-check.mjs",
     "typecheck": "tsc -p tsconfig.json",
-    "lint": "node --check src/app.mjs && node --check src/analytics.mjs && node --check src/data.mjs && node --check src/pipeline.mjs && node --check scripts/visual-check.mjs"
+    "lint": "node scripts/lint-real.mjs",
+    "teclado-check": "node scripts/teclado-check.mjs",
+    "format-check": "node scripts/format-check.mjs"
   },
   "type": "module",
   "version": "1.0.0",

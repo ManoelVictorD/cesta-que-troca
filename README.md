@@ -58,3 +58,12 @@ Baseline de segurança aplicada desde o nascimento: CI com testes, Gitleaks (his
 ## Licença
 
 MIT — ver [LICENSE](LICENSE). Projeto de portfólio de Manoel Victor Duarte: segurança da informação, LGPD, IA Aplicada, Dados, Cloud e Cybersecurity sem complicar.
+
+## Como usar
+
+```bash
+npm ci --ignore-scripts
+npm run serve
+```
+
+Testes: rode a suíte do repositório antes de qualquer mudança (comando no `package.json`/CI). Contribuição: veja `CONTRIBUTING.md`.
