@@ -6,6 +6,10 @@ Painel BI imersivo, público e gratuito: a cesta de compras com a variação do 
 
 **Site:** https://manoelvictord.github.io/cesta-que-troca/
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual/baselines/desktop-1440.png)
+
 ## A dor
 
 O IPCA de novembro de 2026 (IBGE, divulgado em **11/12/2026**) mostrou alimentação **+1,70%** no mês e alimentação no domicílio **+2,01%**, com **tomate +43,36% no mês e +172,04% em 12 meses**, **cebola +18,40%** e **carnes +3,54%**. O índice vira notícia, mas ninguém mostra, item a item, o que trocar sem perder a refeição. A troca certa economiza toda semana — e, para o restaurante, é margem sem subir o preço do prato.
