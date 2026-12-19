@@ -97,5 +97,11 @@ Evidência: depois, servindo localmente sem interceptação, console zero, axe z
   sem corte, identidade preservada) e gate rodado de novo local:
   axe 0 violações, console silencioso, diff 0,000% nos 3 viewports.
   Teto de 2,0% intacto.
+- Causa 3 (alerta novo ao processar o SARIF avançado pela primeira
+  vez): js/file-system-race em `scripts/format-check.mjs` (stat por
+  caminho seguido de leitura por caminho). Correção no padrão já
+  provado nos demais repositórios: listagem com Dirent, symlink não
+  seguido, abertura única com O_NOFOLLOW e leitura pelo descritor
+  conferido com fstatSync. Sem supressão.
 - AUD-01..09: PASSA nesta seção, a última registrada; CI@HEAD deste
   commit acompanhado até success e alertas conferidos após o run.
