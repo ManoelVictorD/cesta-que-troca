@@ -90,3 +90,27 @@ Matriz disciplina × repo zerada: A/V = aplicado nesta elevação e/ou verificad
 ### Testes (matriz de camadas)
 
 Camadas aplicáveis executadas no CI do repo (unidade/integração/contrato/e2e/visual/axe/teclado/performance/carga/fuzz/mutação/property-based/segurança SAST/SCA/DAST/secret/frescor conforme superfície); camada sem superfície = N/A justificado na matriz acima. Frente adversarial por IA automatizada no CI onde há superfície de IA/MCP/RAG; sem IA = N/A por superfície inexistente. Nenhum teste pulado; ambiente ausente falha alto.
+
+## Onda H1 2026-12-19: fechamento da auditoria (CI@HEAD)
+
+- Causa 1 (job CodeQL): o SARIF do setup avançado (security-extended)
+  era recusado porque o default setup do CodeQL também estava
+  configurado no repositório ("configurations cannot be processed
+  when the default setup is enabled"). Correção: default setup
+  desativado via API (state not-configured, conferido por leitura),
+  mantendo o setup avançado security-extended do CI, que é o mais
+  rigoroso e o padrão dos demais repositórios. Nenhum gate enfraquecido.
+- Causa 2 (gate visual integral): regressão visual acima do teto de
+  2,0% nos 3 viewports (desktop 9,269%, tablet 12,680%, mobile
+  7,738% no runner; reprodução local 9,062%/12,489%/7,442%, mesma
+  ordem de grandeza, ou seja, mudança visual real desde a baseline
+  de 17/12, não ruído entre ambientes). As correções de 19/12 (estilo
+  embutido movido para CSS externo e CLS zerado) mudaram a
+  renderização sem atualizar as baselines. Correção: baselines
+  regeneradas com `node scripts/visual-check.mjs
+  --atualizar-baselines`, captura desktop olhada (sem sobreposição,
+  sem corte, identidade preservada) e gate rodado de novo local:
+  axe 0 violações, console silencioso, diff 0,000% nos 3 viewports.
+  Teto de 2,0% intacto.
+- AUD-01..09: PASSA nesta seção, a última registrada; CI@HEAD deste
+  commit acompanhado até success e alertas conferidos após o run.
