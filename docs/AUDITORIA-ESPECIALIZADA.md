@@ -65,3 +65,13 @@ visual integral verde nos 3 viewports com screenshots olhados
 desktop/tablet/mobile e comparação com os irmãos do grupo
 (nenhum template recolorido: cada repo mantém metáfora, paleta
 e composição próprias).
+
+## Correção 2026-12-19: estilo embutido bloqueado pela CSP e CLS (AUD-05 e AUD-04)
+
+HEAD base auditado: `c7a130f0d1a82eceb9d97c51a7f675f952075944` (local igual ao remoto no início do trabalho).
+
+Erros: console com violação da CSP `style-src 'self'` nos 3 viewports. O bloco de elevação de acessibilidade vivia em `<style>` embutido no HTML e a CSP bloqueava todas as regras, que nunca se aplicavam. CLS confirmado servindo localmente sem interceptação: 0,169 no desktop e 0,401 no tablet, acima de 0,1. A sobreposição geométrica entre os links do rodapé no mobile foi investigada e e artefato da caixa envolvente de link que quebra em duas linhas: os fragmentos reais são disjuntos (primeiro link em x=19 largura 243; segundo em x=274 largura 95 e x=19 na linha seguinte), sem sobreposição visual.
+
+Correção: bloco embutido removido e regras movidas para `styles.css` (foco visivel, sr-only, safe-area, mídia com largura máxima e movimento reduzido), sem afrouxar a CSP. A regra de tabela do bloco original não entra porque as tabelas já vivem em `.tabela-wrap` rolável e focável. Para o CLS, o aviso de estimativa, os 6 cards oficiais do IBGE e a linha de fonte nascem no HTML estático com o mesmo texto que o JavaScript confirmava, e o aviso de carregamento some com `visibility`, mantendo a altura.
+
+Evidência: depois, servindo localmente sem interceptação, console zero, axe zero, CLS 0,000 nos 3 viewports e overflow horizontal 0. Capturas antes e depois olhadas: sem sobreposição, sem corte e sem texto fora de card. Testes de regressão nomeados pelos erros em `tests/security.test.js`; suíte completa 66 passed.

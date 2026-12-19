@@ -9,7 +9,7 @@
 // para a conta aparecer; o usuário troca pelos preços dele.
 
 export const FONTE_IBGE = {
-  nome: "IBGE — IPCA de novembro de 2026 (divulgação oficial)",
+  nome: "IBGE, IPCA de novembro de 2026 (divulgação oficial)",
   publicadoEm: "11/12/2026",
   verificadoEm: "16/12/2026",
   url: "https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html",
@@ -17,9 +17,9 @@ export const FONTE_IBGE = {
 
 export const CONTEXTO_REAL = [
   { id: "alimentacao-mes", rotulo: "Alimentação e bebidas no IPCA de novembro de 2026", exibicao: "+1,70%", periodo: "variação no mês (nov/2026)", fonte: FONTE_IBGE },
-  { id: "domicilio-mes", rotulo: "Alimentação no domicílio — a comida feita em casa", exibicao: "+2,01%", periodo: "variação no mês (nov/2026)", fonte: FONTE_IBGE },
+  { id: "domicilio-mes", rotulo: "Alimentação no domicílio, a comida feita em casa", exibicao: "+2,01%", periodo: "variação no mês (nov/2026)", fonte: FONTE_IBGE },
   { id: "tomate-mes", rotulo: "Tomate: a maior alta do mês na cesta", exibicao: "+43,36%", periodo: "variação no mês (nov/2026)", fonte: FONTE_IBGE },
-  { id: "tomate-ano", rotulo: "Tomate acumulado em 12 meses — quase triplicou", exibicao: "+172,04%", periodo: "variação em 12 meses até nov/2026", fonte: FONTE_IBGE },
+  { id: "tomate-ano", rotulo: "Tomate acumulado em 12 meses, quase triplicou", exibicao: "+172,04%", periodo: "variação em 12 meses até nov/2026", fonte: FONTE_IBGE },
   { id: "carnes-mes", rotulo: "Carnes: alta no mês que pesa no total da cesta", exibicao: "+3,54%", periodo: "variação no mês (nov/2026)", fonte: FONTE_IBGE },
   { id: "cebola-mes", rotulo: "Cebola: a outra alta forte do tempero básico", exibicao: "+18,40%", periodo: "variação no mês (nov/2026)", fonte: FONTE_IBGE },
 ];
@@ -51,7 +51,7 @@ export const CESTA = [
 ];
 
 export const ROTULO_ESTIMATIVA =
-  "Preços, quantidades e variações marcados como ESTIMATIVA são valores editáveis de partida — troque pelos preços do seu mercado. Só tomate, cebola, carnes e os índices do topo são dado oficial do IBGE (IPCA nov/2026, divulgado em 11/12/2026). Economia é estimativa com a conta aberta, não promessa.";
+  "Preços, quantidades e variações marcados como ESTIMATIVA são valores editáveis de partida, troque pelos preços do seu mercado. Só tomate, cebola, carnes e os índices do topo são dado oficial do IBGE (IPCA nov/2026, divulgado em 11/12/2026). Economia é estimativa com a conta aberta, não promessa.";
 
 export const CHECKLIST_COMPRA = [
   { id: "lista", frente: "antes", titulo: "Ir com a lista fechada (a exportada daqui)", acao: "Quem decide no corredor paga o preço do impulso. A lista sai da cesta com as trocas marcadas." },

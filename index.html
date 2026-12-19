@@ -11,16 +11,6 @@
   <meta name="referrer" content="no-referrer">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='38' r='20' fill='%23D6452B'/%3E%3Cpath d='M32 20c2-7 8-11 15-11-1 7-6 12-13 13z' fill='%232E7D4F'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
-<style data-elevacao-a11y>
-:focus-visible{outline:3px solid currentColor;outline-offset:2px}
-.skip-link{position:absolute;left:-9999px;top:0;padding:.6rem 1rem;background:#111827;color:#fff;z-index:9999}
-.skip-link:focus{left:0}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
-img,video,canvas,svg{max-width:100%}
-@media (max-width:640px){table{display:block;overflow-x:auto}}
-</style>
 <meta property="og:title" content="Cesta que Troca">
 <meta property="og:description" content="Painel BI da cesta de compras com o IPCA de novembro/2026 (IBGE, 11/12/2026): alimentação +1,70%, domicílio +2,01%, tomate +43,36% no mês e +172,04% em 12 meses, carnes +3,54%, ceb">
 <meta property="og:type" content="website">
@@ -33,7 +23,7 @@ img,video,canvas,svg{max-width:100%}
       <p class="edicao">Banca de preços · IPCA de novembro de 2026 · IBGE, divulgado em 11/12/2026 · fonte e data em cada número oficial</p>
       <h1>Cesta <span class="titulo-que">que</span> Troca</h1>
       <p class="subtitulo">A alimentação subiu <strong>+1,70%</strong> em novembro e a comida feita em casa, <strong>+2,01%</strong> — com o <strong>tomate a +43,36% no mês (+172,04% em 12 meses)</strong>, a cebola a +18,40% e as carnes a +3,54% (IBGE, 11/12/2026). O índice é notícia; aqui ele vira decisão: <strong>item a item, o que trocar mantendo a refeição</strong> — e quanto isso economiza, com a conta aberta.</p>
-      <p class="aviso-exemplo" id="aviso-origem" role="note"></p>
+      <p class="aviso-exemplo" id="aviso-origem" role="note">Preços, quantidades e variações marcados como ESTIMATIVA são valores editáveis de partida, troque pelos preços do seu mercado. Só tomate, cebola, carnes e os índices do topo são dado oficial do IBGE (IPCA nov/2026, divulgado em 11/12/2026). Economia é estimativa com a conta aberta, não promessa.</p>
       <nav class="sumario" aria-label="Sumário">
         <a href="#oficial">O dado oficial</a><a href="#cesta">Sua cesta</a><a href="#calor">Mapa de calor</a><a href="#troca">Simulador de troca</a><a href="#lista">Lista de compras</a><a href="#checklist">Checklist</a><a href="#metodo">Método e fontes</a>
       </nav>
@@ -44,8 +34,8 @@ img,video,canvas,svg{max-width:100%}
     <section id="oficial" class="secao">
       <h2>1 · O dado oficial, sem maquiagem</h2>
       <p class="lede">Só estes números são oficiais — IBGE, IPCA de novembro de 2026, divulgado em 11/12/2026. Todo o resto do painel (preços de prateleira, quantidades, demais variações) é <strong>estimativa editável</strong> e vem rotulado como tal.</p>
-      <div class="kpis" id="contexto-kpis"></div>
-      <p class="fonte" id="contexto-fonte"></p>
+      <div class="kpis" id="contexto-kpis"><article class="kpi kpi-total"><p class="kpi-valor">+1,70%</p><p class="kpi-rotulo">Alimentação e bebidas no IPCA de novembro de 2026</p><p class="fonte">variação no mês (nov/2026) · Fonte: IBGE, IPCA de novembro de 2026 (divulgação oficial), 11/12/2026. <a href="https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html" rel="noopener noreferrer" target="_blank">Conferir no IBGE</a></p></article><article class="kpi kpi-total"><p class="kpi-valor">+2,01%</p><p class="kpi-rotulo">Alimentação no domicílio, a comida feita em casa</p><p class="fonte">variação no mês (nov/2026) · Fonte: IBGE, IPCA de novembro de 2026 (divulgação oficial), 11/12/2026. <a href="https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html" rel="noopener noreferrer" target="_blank">Conferir no IBGE</a></p></article><article class="kpi kpi-total"><p class="kpi-valor">+43,36%</p><p class="kpi-rotulo">Tomate: a maior alta do mês na cesta</p><p class="fonte">variação no mês (nov/2026) · Fonte: IBGE, IPCA de novembro de 2026 (divulgação oficial), 11/12/2026. <a href="https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html" rel="noopener noreferrer" target="_blank">Conferir no IBGE</a></p></article><article class="kpi kpi-total"><p class="kpi-valor">+172,04%</p><p class="kpi-rotulo">Tomate acumulado em 12 meses, quase triplicou</p><p class="fonte">variação em 12 meses até nov/2026 · Fonte: IBGE, IPCA de novembro de 2026 (divulgação oficial), 11/12/2026. <a href="https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html" rel="noopener noreferrer" target="_blank">Conferir no IBGE</a></p></article><article class="kpi kpi-total"><p class="kpi-valor">+3,54%</p><p class="kpi-rotulo">Carnes: alta no mês que pesa no total da cesta</p><p class="fonte">variação no mês (nov/2026) · Fonte: IBGE, IPCA de novembro de 2026 (divulgação oficial), 11/12/2026. <a href="https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html" rel="noopener noreferrer" target="_blank">Conferir no IBGE</a></p></article><article class="kpi kpi-total"><p class="kpi-valor">+18,40%</p><p class="kpi-rotulo">Cebola: a outra alta forte do tempero básico</p><p class="fonte">variação no mês (nov/2026) · Fonte: IBGE, IPCA de novembro de 2026 (divulgação oficial), 11/12/2026. <a href="https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html" rel="noopener noreferrer" target="_blank">Conferir no IBGE</a></p></article></div>
+      <p class="fonte" id="contexto-fonte">Fonte única do bloco oficial: IBGE, IPCA de novembro de 2026 (divulgação oficial), divulgado em 11/12/2026 (conferido em 16/12/2026).</p>
     </section>
 
     <section id="cesta" class="secao">

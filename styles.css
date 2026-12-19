@@ -123,3 +123,17 @@ button,.botao{border-radius:12px}
 header{border-bottom:4px solid #3f6212}
 /* Fechamento 17/12/2026: link longo da fonte não estoura o mobile. */
 a{overflow-wrap:anywhere}
+
+/* Elevacao de acessibilidade (2026-12-19): regras que estavam em bloco
+   de estilo embutido no HTML, bloqueado pela CSP style-src 'self', e
+   por isso nunca se aplicavam. Agora vivem na folha externa. */
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+img,video,canvas,svg{max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Reserva de espaco (CLS, 2026-12-19): o aviso de carregamento some
+   com visibility, mantendo a altura, para o conteudo abaixo nao subir
+   quando o JavaScript termina de montar a cesta. */
+#estado-carregando[hidden]{display:block;visibility:hidden}

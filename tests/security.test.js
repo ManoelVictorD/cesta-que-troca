@@ -121,3 +121,29 @@ test("zero resíduo do projeto-modelo", () => {
     for (const p of proibidos) assert.ok(!texto.includes(p), `${p} em ${arquivo}`);
   }
 });
+
+test("regressao CSP style-src: nenhum bloco <style> embutido no HTML", () => {
+  // Auditoria 2026-12-19 (AUD-05): o bloco de elevacao de acessibilidade
+  // vivia em <style> embutido e a CSP style-src 'self' bloqueava tudo,
+  // com erro no console nos 3 viewports. As regras vivem em styles.css.
+  const html = ler("index.html");
+  assert.ok(!/<style[\s>]/.test(html), "bloco <style> embutido viola a CSP style-src 'self'");
+  const css = ler("styles.css");
+  for (const regra of [":focus-visible", ".sr-only", "safe-area-inset-left"]) {
+    assert.ok(css.includes(regra), `styles.css sem ${regra}`);
+  }
+});
+
+test("regressao CLS: aviso e KPIs oficiais nascem no HTML estatico", () => {
+  // CLS local confirmado 0,169 no desktop e 0,401 no tablet: o aviso
+  // vazio e a grade de KPIs vazia eram preenchidos pelo JavaScript e
+  // empurravam o conteudo. O texto oficial nasce no HTML e o JavaScript
+  // apenas confirma o mesmo conteudo.
+  const html = ler("index.html");
+  assert.match(html, /id="aviso-origem" role="note">Preços, quantidades/);
+  const grade = html.split('id="contexto-kpis">')[1].split("</div>")[0];
+  assert.equal((grade.match(/class="kpi kpi-total"/g) ?? []).length, 6);
+  assert.match(html, /id="contexto-fonte">Fonte única do bloco oficial/);
+  const css = ler("styles.css");
+  assert.match(css, /#estado-carregando\[hidden\]\{display:block;visibility:hidden\}/);
+});
