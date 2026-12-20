@@ -1,8 +1,8 @@
-// pipeline.mjs — ingestão defensiva do CSV de preços do usuário.
+// pipeline.mjs, ingestão defensiva do CSV de preços do usuário.
 // Formato (separador ; ou ,): item;preco;qtd
 // item = id da cesta (tomate, cebola, carnes, arroz, ...).
 // preco em R$/unidade, qtd mensal por pessoa. Aceita "14,90" e
-// "1.234,56". Linha inválida é rejeitada e contada com motivo —
+// "1.234,56". Linha inválida é rejeitada e contada com motivo ,
 // nunca vira zero silencioso. Leitura local, nada sai da página.
 
 export const MAX_CARACTERES = 200_000;

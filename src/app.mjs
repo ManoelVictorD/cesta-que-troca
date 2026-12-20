@@ -1,4 +1,4 @@
-// app.mjs — interface da Cesta que Troca (DOM, sem framework).
+// app.mjs, interface da Cesta que Troca (DOM, sem framework).
 // Segurança: nenhum dado do usuário entra via HTML dinâmico; tudo é
 // montado com createElement/textContent. Nada sai do navegador.
 import {
@@ -59,7 +59,7 @@ function renderContexto() {
   const fontes = $("fontes-lista");
   fontes.replaceChildren();
   const p = el("p");
-  p.append(document.createTextNode(`Oficial: ${FONTE_IBGE.nome} (${FONTE_IBGE.publicadoEm}) — `));
+  p.append(document.createTextNode(`Oficial: ${FONTE_IBGE.nome} (${FONTE_IBGE.publicadoEm}), `));
   const a = el("a", null, FONTE_IBGE.url);
   a.href = FONTE_IBGE.url; a.rel = "noopener noreferrer"; a.target = "_blank";
   p.append(a, document.createTextNode(". Estimativas: preços/quantidades/variações editáveis declarados no código (src/data.mjs), nunca apresentados como oficiais."));
@@ -85,7 +85,7 @@ function renderResumo(ls) {
     v.textContent = `Cesta escolhida: ${formatarBRL(r.totalEscolhido)}/mês. Defina um orçamento para ver se cabe.`;
     v.classList.remove("estourou");
   } else if (r.dentroDoOrcamento) {
-    v.textContent = `Cabe no orçamento: ${formatarBRL(r.totalEscolhido)} de ${formatarBRL(estado.parametros.orcamento)} — sobram ${formatarBRL(r.folgaOrcamento)}${r.economia > 0 ? `, com ${formatarBRL(r.economia)}/mês de economia das trocas (${formatarBRL(r.economiaAno)}/ano)` : ""}.`;
+    v.textContent = `Cabe no orçamento: ${formatarBRL(r.totalEscolhido)} de ${formatarBRL(estado.parametros.orcamento)}, sobram ${formatarBRL(r.folgaOrcamento)}${r.economia > 0 ? `, com ${formatarBRL(r.economia)}/mês de economia das trocas (${formatarBRL(r.economiaAno)}/ano)` : ""}.`;
     v.classList.remove("estourou");
   } else {
     v.textContent = `Estourou o orçamento em ${formatarBRL(-r.folgaOrcamento)} (${formatarBRL(r.totalEscolhido)} de ${formatarBRL(estado.parametros.orcamento)}). Maior economia disponível: trocar ${r.maiorEconomia.nome} por ${r.maiorEconomia.substituto.nome} corta ${formatarBRL(r.maiorEconomia.economia)}/mês.`;
@@ -265,7 +265,7 @@ function renderSimulador(ls) {
     (s.precoEquilibrioSubstituto !== null
       ? `A troca só deixa de valer se o substituto passar de ${formatarBRL(s.precoEquilibrioSubstituto)}/${l.substituto.unidade}.`
       : "") +
-    (s.vale ? " Vale trocar nestes preços." : " Nestes preços, não compensa — ajuste os valores do seu mercado.");
+    (s.vale ? " Vale trocar nestes preços." : " Nestes preços, não compensa, ajuste os valores do seu mercado.");
 }
 
 function renderTrocas(ls) {
@@ -405,7 +405,7 @@ function ligarControles() {
   $("copiar-lista").addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(gerarListaTexto(linhas(), estado.parametros));
-      $("copia-status").textContent = "Lista copiada — cole onde quiser (WhatsApp, notas, e-mail).";
+      $("copia-status").textContent = "Lista copiada, cole onde quiser (WhatsApp, notas, e-mail).";
     } catch {
       $("copia-status").textContent = "O navegador não liberou a cópia automática; selecione o texto da prévia abaixo e copie manualmente.";
     }

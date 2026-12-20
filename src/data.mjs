@@ -1,11 +1,11 @@
-// data.mjs — Cesta que Troca: contexto oficial (IPCA nov/2026, IBGE,
+// data.mjs, Cesta que Troca: contexto oficial (IPCA nov/2026, IBGE,
 // divulgado em 11/12/2026) + cesta de itens com origem declarada.
 //
 // OFICIAL (IBGE, 11/12/2026): alimentação +1,70% no mês, alimentação
 // no domicílio +2,01%, tomate +43,36% no mês e +172,04% em 12 meses,
 // carnes +3,54%, cebola +18,40%. Só esses são marcados "oficial".
 // ESTIMATIVA EDITÁVEL: preços de prateleira, quantidades, variações
-// dos demais itens e preços dos substitutos — partida ilustrativa
+// dos demais itens e preços dos substitutos, partida ilustrativa
 // para a conta aparecer; o usuário troca pelos preços dele.
 
 export const FONTE_IBGE = {

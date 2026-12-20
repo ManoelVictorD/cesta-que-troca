@@ -1,4 +1,4 @@
-// analytics.mjs — núcleo puro da Cesta que Troca (sem DOM).
+// analytics.mjs, núcleo puro da Cesta que Troca (sem DOM).
 // Toda a conta é aberta e testável: custo do item, custo da troca,
 // economia, calor da variação, agregados por grupo e exportações.
 
@@ -43,7 +43,7 @@ export function validarParametros(bruto = {}) {
 }
 
 // Valida o contexto oficial: cada número precisa de fonte+data e
-// link https — número sem fonte não entra no painel.
+// link https, número sem fonte não entra no painel.
 export function validarContexto(contexto) {
   const problemas = [];
   if (!Array.isArray(contexto) || contexto.length === 0) return ["contexto vazio"];
@@ -206,7 +206,7 @@ export function rankingTrocas(linhas) {
 }
 
 export function formatarBRL(v) {
-  if (!Number.isFinite(v)) return "—";
+  if (!Number.isFinite(v)) return "sem dado";
   return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 
@@ -217,7 +217,7 @@ export function formatarPct(v, casas = 2) {
 }
 
 export function formatarQtd(v) {
-  if (!Number.isFinite(v)) return "—";
+  if (!Number.isFinite(v)) return "sem dado";
   return Number.isInteger(v) ? String(v) : v.toFixed(2).replace(".", ",").replace(/0+$/, "").replace(/,$/, "");
 }
 
@@ -242,7 +242,7 @@ export function gerarListaCsv(linhas, parametros) {
   });
   const r = resumoCesta(linhas, parametros);
   const rodape = [
-    `# Cesta que Troca — lista para ${parametros.pessoas} pessoa(s); fator regional ${parametros.fatorRegionalPct}%`,
+    `# Cesta que Troca: lista para ${parametros.pessoas} pessoa(s); fator regional ${parametros.fatorRegionalPct}%`,
     `# Total escolhido: ${formatarBRL(r.totalEscolhido)}; sem trocas: ${formatarBRL(r.total)}; economia estimada: ${formatarBRL(r.economia)}/mês`,
     "# Oficial: IBGE IPCA nov/2026 (11/12/2026). Preços demais: estimativa editável do usuário.",
   ];
@@ -255,10 +255,10 @@ export function gerarListaTexto(linhas, parametros) {
     const nome = l.trocar ? `${l.substituto.nome} (no lugar de ${l.nome})` : l.nome;
     const qtd = l.trocar ? l.qtdSubstituto : l.qtdEfetiva;
     const unidade = l.trocar ? l.substituto.unidade : l.unidade;
-    return `[ ] ${nome} — ${formatarQtd(qtd)} ${unidade} · ${formatarBRL(l.custoEscolhido)}`;
+    return `[ ] ${nome}, ${formatarQtd(qtd)} ${unidade} · ${formatarBRL(l.custoEscolhido)}`;
   });
   return [
-    `LISTA DE COMPRAS — Cesta que Troca (${parametros.pessoas} pessoa(s))`,
+    `LISTA DE COMPRAS: Cesta que Troca (${parametros.pessoas} pessoa(s))`,
     `Total estimado: ${formatarBRL(r.totalEscolhido)} (sem trocas: ${formatarBRL(r.total)}; economia: ${formatarBRL(r.economia)}/mês)`,
     "Oficial: IBGE IPCA nov/2026, 11/12/2026. Preços: estimativa editável.",
     "",

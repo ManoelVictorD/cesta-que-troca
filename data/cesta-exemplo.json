@@ -13,7 +13,7 @@
       "exibicao": "+1,70%",
       "periodo": "variação no mês (nov/2026)",
       "fonte": {
-        "nome": "IBGE — IPCA de novembro de 2026 (divulgação oficial)",
+        "nome": "IBGE, IPCA de novembro de 2026 (divulgação oficial)",
         "publicadoEm": "11/12/2026",
         "verificadoEm": "16/12/2026",
         "url": "https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html"
@@ -21,11 +21,11 @@
     },
     {
       "id": "domicilio-mes",
-      "rotulo": "Alimentação no domicílio — a comida feita em casa",
+      "rotulo": "Alimentação no domicílio, a comida feita em casa",
       "exibicao": "+2,01%",
       "periodo": "variação no mês (nov/2026)",
       "fonte": {
-        "nome": "IBGE — IPCA de novembro de 2026 (divulgação oficial)",
+        "nome": "IBGE, IPCA de novembro de 2026 (divulgação oficial)",
         "publicadoEm": "11/12/2026",
         "verificadoEm": "16/12/2026",
         "url": "https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html"
@@ -37,7 +37,7 @@
       "exibicao": "+43,36%",
       "periodo": "variação no mês (nov/2026)",
       "fonte": {
-        "nome": "IBGE — IPCA de novembro de 2026 (divulgação oficial)",
+        "nome": "IBGE, IPCA de novembro de 2026 (divulgação oficial)",
         "publicadoEm": "11/12/2026",
         "verificadoEm": "16/12/2026",
         "url": "https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html"
@@ -45,11 +45,11 @@
     },
     {
       "id": "tomate-ano",
-      "rotulo": "Tomate acumulado em 12 meses — quase triplicou",
+      "rotulo": "Tomate acumulado em 12 meses, quase triplicou",
       "exibicao": "+172,04%",
       "periodo": "variação em 12 meses até nov/2026",
       "fonte": {
-        "nome": "IBGE — IPCA de novembro de 2026 (divulgação oficial)",
+        "nome": "IBGE, IPCA de novembro de 2026 (divulgação oficial)",
         "publicadoEm": "11/12/2026",
         "verificadoEm": "16/12/2026",
         "url": "https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html"
@@ -61,7 +61,7 @@
       "exibicao": "+3,54%",
       "periodo": "variação no mês (nov/2026)",
       "fonte": {
-        "nome": "IBGE — IPCA de novembro de 2026 (divulgação oficial)",
+        "nome": "IBGE, IPCA de novembro de 2026 (divulgação oficial)",
         "publicadoEm": "11/12/2026",
         "verificadoEm": "16/12/2026",
         "url": "https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html"
@@ -73,7 +73,7 @@
       "exibicao": "+18,40%",
       "periodo": "variação no mês (nov/2026)",
       "fonte": {
-        "nome": "IBGE — IPCA de novembro de 2026 (divulgação oficial)",
+        "nome": "IBGE, IPCA de novembro de 2026 (divulgação oficial)",
         "publicadoEm": "11/12/2026",
         "verificadoEm": "16/12/2026",
         "url": "https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html"
