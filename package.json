@@ -25,6 +25,7 @@
     "visual-check": "node scripts/visual-check.mjs",
     "typecheck": "tsc -p tsconfig.json",
     "lint": "node scripts/lint-real.mjs",
+    "design-lint": "node scripts/design-lint.mjs",
     "teclado-check": "node scripts/teclado-check.mjs",
     "format-check": "node scripts/format-check.mjs"
   },
