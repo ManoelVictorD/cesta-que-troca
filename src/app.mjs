@@ -437,3 +437,10 @@ renderContexto();
 ligarControles();
 renderChecklist();
 atualizar();
+
+// Offline/PWA (2026-12-23): registra o service worker do casco
+// estatico somente em contexto seguro; falha de registro nunca
+// quebra o painel nem escreve no console.
+if ("serviceWorker" in navigator && window.isSecureContext) {
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
+}

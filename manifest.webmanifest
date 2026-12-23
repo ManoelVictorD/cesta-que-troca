@@ -1,0 +1,19 @@
+{
+  "name": "Cesta que Troca",
+  "short_name": "Cesta que Troca",
+  "lang": "pt-BR",
+  "description": "IPCA item a item e o que trocar na compra do mes, com a conta aberta. Tudo local.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f1eb",
+  "theme_color": "#d6452b",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

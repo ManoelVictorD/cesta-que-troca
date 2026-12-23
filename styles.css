@@ -137,3 +137,33 @@ img,video,canvas,svg{max-width:100%}
    com visibility, mantendo a altura, para o conteudo abaixo nao subir
    quando o JavaScript termina de montar a cesta. */
 #estado-carregando[hidden]{display:block;visibility:hidden}
+
+/* ESP-16 (2026-12-23): modo de cores forcadas do sistema. Estado,
+   foco e selecao nunca dependem so de cor de fundo ou sombra:
+   borda, contorno e estilo de linha em cores do sistema. */
+@media (forced-colors: active) {
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  a { color: LinkText; }
+  button, input, select, textarea {
+    border: 1px solid ButtonText; color: ButtonText; background: Canvas;
+  }
+  button:disabled, input:disabled, select:disabled {
+    color: GrayText; border-color: GrayText;
+  }
+  .veredito,
+  .veredito.estourou,
+  .selo-oficial,
+  .selo-estimativa,
+  .aviso-exemplo,
+  .bloco {
+    border: 1px solid CanvasText; color: CanvasText; background: Canvas;
+    forced-color-adjust: auto;
+  }
+  .veredito.estourou { outline: 2px solid Highlight; border-style: dashed; }
+  .selo-oficial { outline: 1px solid Highlight; }
+  .selo-estimativa { border-style: dotted; }
+  [aria-current], [aria-selected="true"], [aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+  svg, canvas { forced-color-adjust: auto; }
+}
