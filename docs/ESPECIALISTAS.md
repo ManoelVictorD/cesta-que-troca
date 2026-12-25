@@ -124,3 +124,44 @@ Camadas aplicáveis executadas no CI do repo (unidade/integração/contrato/e2e/
 ## ESP-20: runbook e taxa de queima (2026-12-22)
 
 Procedimento de incidente deste projeto em [`docs/RUNBOOK.md`](RUNBOOK.md): sintomas reais da stack, onde olhar logs, métricas e health, diagnóstico passo a passo, mitigação, rollback, alerta por taxa de queima do orçamento de erro do SLO de 99% (14,4x em 1 h/5 min e 6x em 6 h/30 min, com a tradução para a medição real do projeto), escalação e pós-incidente. Gate executável no CI em `tests/runbook-esp20.test.js` cobra as seções obrigatórias e os limiares numéricos.
+
+## Passada ESP-08 a ESP-14 de 2026-12-25 (baseline A175)
+
+HEAD base conferido ao vivo antes da aplicação:
+`fc5b7c6a63bd6bf0202ffa23bc177f3e7fdcd697`. Produto: painel da cesta de compras com trocas e economia. N/A só por superfície
+inexistente nomeada na própria linha; nenhum repositório pulado.
+
+| Disciplina | Veredito | Decisão e evidência |
+|---|---|---|
+| ESP-08 | N/A | sem aplicativo desktop e sem shell.openExternal; é painel web estático |
+| ESP-09 | N/A | sem firmware, dispositivo ou produto IoT |
+| ESP-10 | PASSA | seção de comando de incidente acrescentada em INCIDENT-RESPONSE.md |
+| ESP-11 | PASSA | serve local com hostPermitido e originPermitida em scripts/serve.mjs, provado por tests/serve.test.js com Host externo recusado em 403; produção é estática no Pages, sem host virtual nem link absoluto gerado |
+| ESP-12 | PASSA | linha de base por ajuste registrada nesta seção e conferida contra index.html, src/analytics.mjs e src/pipeline.mjs |
+| ESP-13 | PASSA | PRIVACY.md ganhou direitos do art. 18, canal, gratuidade e registro; parâmetros e CSV ficam no navegador |
+| ESP-14 | PASSA | tests/tabela-decisao-esp14.test.js executa 8/8 colunas viáveis de validarParametros |
+
+Referências: ESP-08 Electron, abertura externa validada só para
+protocolo e destino nomeados. ESP-09 ETSI EN 303 645, item 5.2,
+política pública de divulgação de vulnerabilidade de IoT. ESP-10
+Google SRE Workbook, comando de incidente com papéis nomeados.
+ESP-11 OWASP WSTG-INPV-17, injeção no cabeçalho Host. ESP-12 NIST
+SSDF PW.9, configuração segura por padrão. ESP-13 LGPD art. 18,
+direitos do titular sem custo. ESP-14 ISTQB, item 4.2.3, tabela de
+decisão com cobertura medida pelas colunas viáveis.
+
+### Linha de base de configuração segura por padrão (ESP-12)
+
+Conferida contra o código neste HEAD. Ajuste que sair desta linha
+exige atualizar esta tabela na mesma passada.
+
+| Ajuste | Valor padrão neste produto | Por que é o padrão seguro |
+|---|---|---|
+| Rede e embutimento | CSP em index.html com connect-src 'none', form-action 'none' e upgrade-insecure-requests; meta referrer no-referrer | sem chamada de rede, sem formulário e sem vazar a página de origem |
+| Parâmetros da cesta | PADRAO de 4 pessoas, fator regional 100 e orçamento de R$ 2800; LIMITES prendem pessoas de 1 a 20, fator de 50 a 200 e orçamento de 0 a 100000 | valor fora da faixa é ajustado e avisado, nunca usado cru |
+| Importação de CSV | pipeline limita o arquivo a 200000 caracteres e 1000 linhas | arquivo gigante ou malformado é recusado antes do cálculo |
+| Servidor local de conferência | scripts/serve.mjs só aceita Host e Origin de loopback na porta do servidor e confina o caminho com separador | site externo não lê o projeto por DNS rebinding |
+
+### Tabela de decisão (ESP-14)
+
+validarParametros em src/analytics.mjs: condições campo ausente, valor não numérico, valor abaixo do mínimo e valor acima do máximo, para pessoas, fator regional e orçamento. Colunas viáveis exercidas: 8 de 8 (padrão sem entrada, valores dentro da faixa, cada desvio isolado, desvios combinados nos três campos e texto numérico com vírgula). Cobertura medida: 8/8 colunas executadas em tests/tabela-decisao-esp14.test.js.

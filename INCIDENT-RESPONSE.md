@@ -24,3 +24,28 @@ Site estático sem dado de usuário: incidente aqui é **integridade** (site alt
 ## Pós-incidente
 
 Registrar linha do tempo, causa raiz e controle novo (baseline/checklist/CI) na mesma passada — gap encontrado vira item rastreado até zerar, sem exceção silenciosa. Evidência amarrada ao SHA corrigido: CI verde no HEAD novo + site conferido ao vivo.
+
+## Comando de incidente (ESP-10, 2026-12-25)
+
+Referência: Google SRE Workbook, capítulo de gestão de incidentes.
+Vale para o incidente típico deste produto: preço, variação ou substituto errado no painel, CSV importado que gera total enganoso, ou site adulterado.
+
+| Papel | Quem assume | Responsabilidade neste produto |
+|---|---|---|
+| Comandante do incidente | Manoel Victor Duarte, mantenedor | Abre o incidente, classifica a gravidade, decide conter, corrigir ou tirar do ar e declara o encerramento |
+| Operações | Manoel Victor Duarte, em turno separado do comando | Executa a contenção e a correção, roda os testes e confere o resultado ao vivo |
+| Comunicação | Manoel Victor Duarte, em turno separado da operação | Avisa quem usa pelo canal do SECURITY.md e pelo registro público do repositório, dizendo o que houve, o que já foi feito e o que a pessoa deve fazer |
+
+Como é uma pessoa só, os três papéis nunca são exercidos ao mesmo
+tempo: primeiro o comando decide e registra, depois a operação
+executa, depois a comunicação avisa. Se outra pessoa entrar no
+projeto, cada papel passa a ter nome próprio nesta tabela antes de
+qualquer incidente.
+
+Documento vivo do estado: enquanto o incidente estiver aberto, o
+comandante mantém uma única nota datada no repositório, com hora de
+abertura, fato confirmado na fonte, gravidade, decisão tomada,
+próxima ação e hora da próxima atualização. Alerta de ferramenta não
+abre incidente sozinho: o fato é confirmado na fonte antes de
+qualquer comunicação. O encerramento exige correção publicada,
+conferência ao vivo e registro de causa e prevenção nova, se houver.
