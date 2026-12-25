@@ -27,25 +27,37 @@ Registrar linha do tempo, causa raiz e controle novo (baseline/checklist/CI) na 
 
 ## Comando de incidente (ESP-10, 2026-12-25)
 
-Referência: Google SRE Workbook, capítulo de gestão de incidentes.
-Vale para o incidente típico deste produto: preço, variação ou substituto errado no painel, CSV importado que gera total enganoso, ou site adulterado.
+O risco central aqui é a troca sugerida sair errada: variação do
+IPCA trocada entre itens, substituto que não mantém a refeição ou
+lista de compras exportada com total que não fecha. Quem usa o
+painel para a compra do mês decide com esse número, então erro de
+dado é o incidente, não a lentidão da página.
 
-| Papel | Quem assume | Responsabilidade neste produto |
-|---|---|---|
-| Comandante do incidente | Manoel Victor Duarte, mantenedor | Abre o incidente, classifica a gravidade, decide conter, corrigir ou tirar do ar e declara o encerramento |
-| Operações | Manoel Victor Duarte, em turno separado do comando | Executa a contenção e a correção, roda os testes e confere o resultado ao vivo |
-| Comunicação | Manoel Victor Duarte, em turno separado da operação | Avisa quem usa pelo canal do SECURITY.md e pelo registro público do repositório, dizendo o que houve, o que já foi feito e o que a pessoa deve fazer |
+Detecção prática: o workflow `uptime` abre issue se o Pages sair
+do ar, o ZAP e o secret scan apontam adulteração, e relato externo
+chega por Private Vulnerability Reporting ou pelo `security.txt`.
+Declara-se incidente quando a conferência item a item contra a
+tabela do IBGE mostrar qualquer variação divergente no ar, ou
+quando o simulador recomendar troca que aumente o custo em vez de
+reduzir. Um item divergente já basta, sem esperar acúmulo.
 
-Como é uma pessoa só, os três papéis nunca são exercidos ao mesmo
-tempo: primeiro o comando decide e registra, depois a operação
-executa, depois a comunicação avisa. Se outra pessoa entrar no
-projeto, cada papel passa a ter nome próprio nesta tabela antes de
-qualquer incidente.
+Responsabilidades nomeadas, em turnos separados de Manoel Victor
+Duarte:
 
-Documento vivo do estado: enquanto o incidente estiver aberto, o
-comandante mantém uma única nota datada no repositório, com hora de
-abertura, fato confirmado na fonte, gravidade, decisão tomada,
-próxima ação e hora da próxima atualização. Alerta de ferramenta não
-abre incidente sozinho: o fato é confirmado na fonte antes de
-qualquer comunicação. O encerramento exige correção publicada,
-conferência ao vivo e registro de causa e prevenção nova, se houver.
+1. Comandante do incidente: classifica se é dado, disponibilidade
+   ou cadeia de suprimentos e escolhe entre corrigir no ar ou
+   retirar a página.
+2. Operações: corrige `data/` e `src/pipeline.mjs`, roda os testes
+   de `tests/serve.test.js` e do simulador e republica no Pages.
+3. Comunicação: avisa no repositório qual item estava errado e
+   orienta quem exportou lista naquele período a gerar de novo.
+
+Como o CSV e os parâmetros ficam no navegador, não há base de
+usuários para vazar nem para restaurar. A reversão é voltar o
+commit do dado ao último estado conferido e republicar; o service
+worker `sw.js` entrega a versão nova na visita seguinte.
+
+A nota viva do incidente mora na issue aberta pelo alerta ou pelo
+relato, atualizada a cada decisão com hora e fato confirmado.
+Fecha com site ao vivo conferido item a item e CI verde no HEAD
+que corrigiu.
