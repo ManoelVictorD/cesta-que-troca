@@ -57,9 +57,9 @@ export function parseCsvPrecos(texto, idsValidos) {
     if (validos.size && !validos.has(id)) return rejeita(`item desconhecido: ${itemT}`);
     if (edicoes[id]) return rejeita(`item duplicado: ${id}`);
     const preco = parseValorBr(precoT);
-    if (preco === null || preco < 0 || preco > 100000) return rejeita("preço fora da faixa 0–100000");
+    if (preco === null || preco < 0 || preco > 100000) return rejeita("preço fora da faixa 0 a 100000");
     const qtd = parseValorBr(qtdT);
-    if (qtd === null || qtd < 0 || qtd > 10000) return rejeita("qtd fora da faixa 0–10000");
+    if (qtd === null || qtd < 0 || qtd > 10000) return rejeita("qtd fora da faixa 0 a 10000");
     edicoes[id] = { preco, qtdMes: qtd };
     return undefined;
   });

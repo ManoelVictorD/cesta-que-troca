@@ -25,7 +25,7 @@ const CONTRATO_DADOS = {
   "bytes_min": 1230,
   "tipo": "tabela",
   "colunas": [
-   "# Cesta que Troca — lista para 4 pessoa(s); fator regional 100%"
+   "# Cesta que Troca: lista para 4 pessoa(s); fator regional 100%"
   ],
   "linhas_min": 23
  },

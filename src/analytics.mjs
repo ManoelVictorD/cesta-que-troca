@@ -34,7 +34,7 @@ export function validarParametros(bruto = {}) {
     }
     const lim = LIMITES[campo];
     if (n < lim.min || n > lim.max) {
-      problemas.push(`${campo}: fora da faixa ${lim.min}–${lim.max}, ajustado`);
+      problemas.push(`${campo}: fora da faixa ${lim.min} a ${lim.max}, ajustado`);
     }
     parametros[campo] = clamp(n, lim);
   }

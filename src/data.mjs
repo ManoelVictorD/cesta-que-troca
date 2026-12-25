@@ -57,7 +57,7 @@ export const CHECKLIST_COMPRA = [
   { id: "lista", frente: "antes", titulo: "Ir com a lista fechada (a exportada daqui)", acao: "Quem decide no corredor paga o preço do impulso. A lista sai da cesta com as trocas marcadas." },
   { id: "kg", frente: "antes", titulo: "Comparar preço por kg/litro, não da embalagem", acao: "Embalagem menor com preço menor costuma ser mais cara por kg. A etiqueta da prateleira mostra o unitário." },
   { id: "estacao", frente: "troca", titulo: "Trocar hortifruti pela estação", acao: "Tomate a +43,36% no mês (IBGE, 11/12/2026) é sinal de entressafra: extrato, cenoura e abóbora seguram o prato." },
-  { id: "proteina", frente: "troca", titulo: "Rodar a proteína da semana", acao: "Carnes +3,54% no mês (IBGE, 11/12/2026): frango inteiro, ovos e sardinha entram 2–3 vezes por semana." },
+  { id: "proteina", frente: "troca", titulo: "Rodar a proteína da semana", acao: "Carnes +3,54% no mês (IBGE, 11/12/2026): frango inteiro, ovos e sardinha entram 2 a 3 vezes por semana." },
   { id: "estoque", frente: "antes", titulo: "Conferir a despensa antes de sair", acao: "Item duplicado em casa é dinheiro parado e validade vencendo. A cesta assume consumo do mês, sem estoque." },
   { id: "promocao", frente: "mercado", titulo: "Promoção só do que já estava na lista", acao: "Leve-3-pague-2 de item fora da lista não é economia, é gasto novo com desconto." },
   { id: "validade", frente: "mercado", titulo: "Validade manda no tamanho da compra", acao: "Bandeja grande de ovos e pacote família só valem se consumir antes de vencer." },
