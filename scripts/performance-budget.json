@@ -1,16 +1,16 @@
 {
-  "budgetBytes": 102614,
-  "measuredBytes": 82091,
-  "measuredAt": "2026-12-19",
-  "measuredHead": "8d279315a94b33e088104733c3781712b8ac8796",
+  "budgetBytes": 128585,
+  "measuredBytes": 102868,
+  "measuredAt": "2026-12-27",
+  "measuredHead": "f6e87cef82dc57027179877e2389f1e81ccce0d3",
   "factor": 1.25,
   "directories": [
     "docs",
     "src"
   ],
   "perDirectoryBytes": {
-    "docs": 36308,
-    "src": 45783
+    "docs": 56716,
+    "src": 46152
   },
   "note": "Ratchet A86/F65: budgetBytes = measuredBytes (soma dos bytes de src/, docs/, web/ e public/ existentes na árvore do HEAD medido) x 1,25, arredondado para cima. Só sobe com medição nova registrada aqui; nunca abaixo do que já foi alcançado."
 }
