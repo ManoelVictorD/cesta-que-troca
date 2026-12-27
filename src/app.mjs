@@ -442,5 +442,5 @@ atualizar();
 // estatico somente em contexto seguro; falha de registro nunca
 // quebra o painel nem escreve no console.
 if ("serviceWorker" in navigator && window.isSecureContext) {
-  navigator.serviceWorker.register("./sw.js").catch(() => {});
+  navigator.serviceWorker.register("./sw.js").catch(() => { /* offline é bônus: sem registro, o painel segue online e o console do produto fica silencioso */ });
 }

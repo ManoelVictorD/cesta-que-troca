@@ -165,3 +165,30 @@ exige atualizar esta tabela na mesma passada.
 ### Tabela de decisão (ESP-14)
 
 validarParametros em src/analytics.mjs: condições campo ausente, valor não numérico, valor abaixo do mínimo e valor acima do máximo, para pessoas, fator regional e orçamento. Colunas viáveis exercidas: 8 de 8 (padrão sem entrada, valores dentro da faixa, cada desvio isolado, desvios combinados nos três campos e texto numérico com vírgula). Cobertura medida: 8/8 colunas executadas em tests/tabela-decisao-esp14.test.js.
+
+## ESP-15 a ESP-21 (2026-12-27)
+
+- ESP-15 N/A: o painel mostra a cesta em tabela, barra e texto. Sem
+  imagem de conteúdo em raster na página, não há largura candidata
+  para `srcset` e `sizes`; o desenho responde pelo layout, não por
+  arquivo de imagem.
+- ESP-16 PASSA: página única com título descritivo no `index.html`,
+  nomeando o IPCA de novembro e a troca na compra do mês. O filtro
+  só muda a vista da mesma página, sem criar página nova.
+- ESP-17 PASSA: varredura de captura vazia executada, incluindo
+  `scripts/` e o registro do service worker. A captura vazia do registro do service worker em
+  `src/app.mjs` ganhou justificativa no lugar: offline é bônus, sem
+  registro o painel segue online e o console fica silencioso. As
+  demais capturas só com comentário já nomeavam o motivo.
+- ESP-18 PASSA, criado nesta passada: `.env.example` documenta
+  `VISUAL_TOOLS_DIR` e as variáveis de navegador da QA, opcionais e
+  sem valor real. O painel não lê variável nenhuma.
+- ESP-19 PASSA, conferido no conteúdo do `ci.yml`: revisão de
+  dependência em pull request, action por SHA completo,
+  `fail-on-severity: high`, reprovando vulnerabilidade alta nova.
+- ESP-20 PASSA: critério de acordar alguém escrito no `docs/SLO.md`,
+  painel fora do ar confirmado ou preço servido quebrado, com a
+  oscilação única da sonda fora do chamado.
+- ESP-21 N/A: a troca sugerida sai de regra sobre preço e categoria,
+  sem modelo treinado. Sem treino e sem serviço, a validação de
+  esquema entre os dois não tem superfície aqui.
