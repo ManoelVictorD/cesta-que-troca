@@ -192,3 +192,10 @@ validarParametros em src/analytics.mjs: condições campo ausente, valor não nu
 - ESP-21 N/A: a troca sugerida sai de regra sobre preço e categoria,
   sem modelo treinado. Sem treino e sem serviço, a validação de
   esquema entre os dois não tem superfície aqui.
+- Correção pós-cético (2026-12-27): a verificação independente achou
+  a espera do seletor configurado em `scripts/visual-check.mjs` com
+  captura silenciosa sem justificativa, contra o ESP-17 declarado
+  acima. Agora o seletor que não aparece registra falha nomeada no
+  stderr do script e conta como reprovação da conferência visual.
+  Varredura ampla refeita no repo inteiro, incluindo `scripts/`:
+  zero captura vazia ou silenciosa sem justificativa no lugar.
