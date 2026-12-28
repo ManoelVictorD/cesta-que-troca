@@ -61,7 +61,7 @@ Baseline de segurança aplicada desde o nascimento: CI com testes, Gitleaks (his
 
 ## Licença
 
-MIT, ver [LICENSE](LICENSE). Projeto de portfólio de Manoel Victor Duarte: segurança da informação, LGPD, IA Aplicada, Dados, Cloud e Cybersecurity sem complicar.
+MIT, ver [LICENSE](LICENSE). Projeto de portfólio de Manoel Victor Duarte: segurança da informação, LGPD, IA Aplicada, Dados, Cloud e Cybersecurity aplicados ao preço da compra do mês.
 
 ## Como usar
 

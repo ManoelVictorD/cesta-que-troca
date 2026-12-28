@@ -199,3 +199,4 @@ validarParametros em src/analytics.mjs: condições campo ausente, valor não nu
   stderr do script e conta como reprovação da conferência visual.
   Varredura ampla refeita no repo inteiro, incluindo `scripts/`:
   zero captura vazia ou silenciosa sem justificativa no lugar.
+- Correção da varredura semanal de 28/12/2026 (frente B): clichê de padrão de IA retirado do rodapé da página e do README, trocado por texto do domínio da compra do mês; detector de sinais de padrão de IA rerodado onde aplicável, design e conteúdo aprovado preservados.
